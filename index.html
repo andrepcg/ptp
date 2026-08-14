@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PT · Partido Tecnocrata Português — Especificação de Governo v1.0</title>
+<meta name="description" content="Página-conceito de um partido tecnocrata português. Cada proposta tem métrica, linha de base, alvo, prazo e condição de falha.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#E6E9E3;
+  --surface:#F5F6F2;
+  --surface-2:#EDEFE9;
+  --ink:#101815;
+  --graphite:#4C5A54;
+  --rule:#C4CAC1;
+  --rule-strong:#A9B1A7;
+  --blue:#17364F;
+  --blue-2:#0D2337;
+  --red:#B0281F;
+  --green:#0D6647;
+  --amber:#8A5A0B;
+
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --disp:"Archivo",system-ui,sans-serif;
+  --body:"Newsreader",Georgia,serif;
+
+  --pad:clamp(1.15rem,4vw,3.25rem);
+  --maxw:1240px;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--body);font-size:1.0625rem;line-height:1.62;
+  font-optical-sizing:auto;
+  background-image:
+    linear-gradient(to right,rgba(23,54,79,.045) 1px,transparent 1px),
+    linear-gradient(to bottom,rgba(23,54,79,.045) 1px,transparent 1px),
+    linear-gradient(to right,rgba(23,54,79,.085) 1px,transparent 1px),
+    linear-gradient(to bottom,rgba(23,54,79,.085) 1px,transparent 1px);
+  background-size:8px 8px,8px 8px,40px 40px,40px 40px;
+  background-position:-1px -1px;
+}
+img{max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+/* ---------- type roles ---------- */
+.disp{font-family:var(--disp);font-variation-settings:"wdth" 80,"wght" 700;
+  text-transform:uppercase;line-height:.94;letter-spacing:-.005em}
+.lbl{font-family:var(--mono);font-size:.66rem;font-weight:500;text-transform:uppercase;
+  letter-spacing:.15em;color:var(--graphite)}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+h1,h2,h3,h4{margin:0}
+p{margin:0 0 .85em}
+p:last-child{margin-bottom:0}
+
+.wrap{max-width:var(--maxw);margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+
+/* ---------- nav ---------- */
+.topbar{position:sticky;top:0;z-index:60;background:rgba(230,233,227,.93);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--rule-strong)}
+.topbar .wrap{display:flex;align-items:center;gap:1.25rem;height:56px}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;flex:0 0 auto}
+.sigla{font-family:var(--disp);font-variation-settings:"wdth" 70,"wght" 800;
+  font-size:1.05rem;letter-spacing:.02em;background:var(--blue);color:var(--paper);
+  padding:.22rem .42rem .18rem;line-height:1}
+.brand-txt{font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--graphite)}
+.nav{margin-left:auto;display:flex;gap:1.1rem;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;
+  text-decoration:none;color:var(--graphite);white-space:nowrap;padding:.35rem 0;
+  border-bottom:2px solid transparent;transition:color .15s,border-color .15s}
+.nav a:hover{color:var(--ink);border-color:var(--rule-strong)}
+.nav a.on{color:var(--blue);border-color:var(--red)}
+
+/* ---------- hero ---------- */
+.hero{padding:clamp(2.5rem,7vw,5.5rem) 0 clamp(2rem,5vw,3.5rem);border-bottom:1px solid var(--rule-strong)}
+.stamp{display:inline-flex;flex-wrap:wrap;gap:.55rem;align-items:center;margin-bottom:1.6rem}
+.stamp span{font-family:var(--mono);font-size:.63rem;letter-spacing:.14em;text-transform:uppercase;
+  border:1px solid var(--rule-strong);padding:.28rem .5rem;color:var(--graphite);background:var(--surface)}
+.stamp span.hot{border-color:var(--red);color:var(--red)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:start}
+h1.hero-h{font-family:var(--disp);font-variation-settings:"wdth" 76,"wght" 750;
+  text-transform:uppercase;line-height:.9;letter-spacing:-.012em;
+  font-size:clamp(2.5rem,7.4vw,5.3rem);margin-bottom:1.25rem}
+h1.hero-h em{font-style:normal;color:var(--red)}
+.hero-lead{font-size:clamp(1.05rem,1.7vw,1.3rem);max-width:46ch;color:var(--ink)}
+.hero-lead strong{font-weight:600}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.9rem}
+.btn{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;
+  text-decoration:none;padding:.72rem 1.15rem;border:1px solid var(--blue);color:var(--blue);
+  background:transparent;cursor:pointer;transition:background .15s,color .15s}
+.btn:hover{background:var(--blue);color:var(--paper)}
+.btn.solid{background:var(--blue);color:var(--paper)}
+.btn.solid:hover{background:var(--blue-2);border-color:var(--blue-2)}
+
+/* ---------- instrument panel ---------- */
+.panel{background:var(--surface);border:1px solid var(--rule-strong);padding:1.15rem 1.15rem 1.35rem}
+.panel-h{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;
+  padding-bottom:.7rem;border-bottom:1px solid var(--rule);margin-bottom:.35rem}
+.gauge{padding:.75rem 0;border-bottom:1px dotted var(--rule)}
+.gauge:last-of-type{border-bottom:0;padding-bottom:.35rem}
+.gauge-top{display:flex;align-items:baseline;gap:.6rem;margin-bottom:.42rem}
+.gauge-name{font-family:var(--mono);font-size:.7rem;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--ink);flex:1 1 auto;min-width:0}
+.gauge-val{font-family:var(--mono);font-size:.98rem;font-weight:600;color:var(--red);font-variant-numeric:tabular-nums}
+.gauge-tgt{font-family:var(--mono);font-size:.66rem;color:var(--green);font-variant-numeric:tabular-nums}
+.track{position:relative;height:9px;background:var(--surface-2);border:1px solid var(--rule)}
+.fill{position:absolute;inset:1px auto 1px 1px;width:0;background:
+  repeating-linear-gradient(135deg,var(--red) 0 4px,rgba(176,40,31,.62) 4px 8px);
+  transition:width 1.15s cubic-bezier(.2,.8,.2,1)}
+.tick{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--green)}
+.tick::after{content:"ALVO";position:absolute;top:-13px;left:50%;transform:translateX(-50%);
+  font-family:var(--mono);font-size:.5rem;letter-spacing:.1em;color:var(--green)}
+.panel-note{margin-top:.9rem;font-family:var(--mono);font-size:.6rem;line-height:1.55;
+  letter-spacing:.03em;color:var(--graphite);border-top:1px solid var(--rule);padding-top:.7rem}
+
+/* ---------- sections ---------- */
+section{border-bottom:1px solid var(--rule-strong)}
+.sec-pad{padding:clamp(2.6rem,6vw,4.5rem) 0}
+.sec-head{display:grid;grid-template-columns:minmax(0,7rem) minmax(0,1fr);gap:clamp(1rem,3vw,2.5rem);
+  align-items:start;margin-bottom:clamp(1.6rem,3.5vw,2.6rem)}
+.sec-num{font-family:var(--mono);font-size:.68rem;letter-spacing:.13em;color:var(--red);
+  padding-top:.5rem;border-top:2px solid var(--red)}
+h2.sec-t{font-family:var(--disp);font-variation-settings:"wdth" 78,"wght" 720;text-transform:uppercase;
+  line-height:.96;letter-spacing:-.008em;font-size:clamp(1.75rem,4vw,2.95rem);margin-bottom:.7rem}
+.sec-sub{max-width:62ch;color:var(--graphite);font-size:1.02rem}
+
+/* ---------- princípios ---------- */
+.clauses{display:grid;grid-template-columns:repeat(auto-fill,minmax(288px,1fr));gap:1px;
+  background:var(--rule-strong);border:1px solid var(--rule-strong)}
+.clause{background:var(--surface);padding:1.4rem 1.3rem 1.5rem;display:flex;flex-direction:column;gap:.55rem}
+.clause-id{font-family:var(--mono);font-size:.63rem;letter-spacing:.14em;color:var(--red)}
+.clause h3{font-family:var(--disp);font-variation-settings:"wdth" 88,"wght" 650;
+  font-size:1.08rem;line-height:1.15;letter-spacing:.002em}
+.clause p{font-size:.96rem;color:var(--graphite)}
+
+/* ---------- método ---------- */
+.dark{background:var(--blue);color:#DDE4E6;border-bottom-color:var(--blue-2)}
+.dark .sec-sub{color:#A9BBC4}
+.dark .sec-num{color:#E9A99F;border-top-color:#E9A99F}
+.dark .lbl{color:#8FA5B1}
+.pipe{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:1px;background:rgba(255,255,255,.16);
+  border:1px solid rgba(255,255,255,.16)}
+.step{background:var(--blue);padding:1.2rem 1.05rem 1.3rem;position:relative}
+.step-n{font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;color:#7FB3A0;display:block;margin-bottom:.6rem}
+.step h3{font-family:var(--disp);font-variation-settings:"wdth" 84,"wght" 650;font-size:1rem;
+  text-transform:uppercase;letter-spacing:.01em;margin-bottom:.45rem;color:#F2F5F3}
+.step p{font-size:.9rem;color:#A9BBC4;line-height:1.55}
+.loopback{margin-top:1rem;font-family:var(--mono);font-size:.63rem;letter-spacing:.1em;
+  text-transform:uppercase;color:#7FB3A0;display:flex;align-items:center;gap:.6rem}
+.loopback .ln{flex:1 1 auto;height:1px;background:repeating-linear-gradient(to right,#7FB3A0 0 6px,transparent 6px 12px)}
+
+/* ---------- programa ---------- */
+.filters{position:sticky;top:56px;z-index:40;background:rgba(230,233,227,.95);backdrop-filter:blur(8px);
+  border-top:1px solid var(--rule);border-bottom:1px solid var(--rule-strong);
+  padding:.75rem 0;margin-bottom:1.8rem}
+.filters-in{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.chip{font-family:var(--mono);font-size:.63rem;letter-spacing:.09em;text-transform:uppercase;
+  border:1px solid var(--rule-strong);background:var(--surface);color:var(--graphite);
+  padding:.36rem .58rem;cursor:pointer;transition:all .12s}
+.chip:hover{border-color:var(--blue);color:var(--blue)}
+.chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:var(--paper)}
+.search{font-family:var(--mono);font-size:.68rem;padding:.4rem .6rem;border:1px solid var(--rule-strong);
+  background:var(--surface);color:var(--ink);min-width:180px;flex:1 1 180px;max-width:280px}
+.count{font-family:var(--mono);font-size:.63rem;letter-spacing:.1em;color:var(--graphite);margin-left:auto;white-space:nowrap}
+
+.reqs{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1rem}
+.req{background:var(--surface);border:1px solid var(--rule-strong);padding:1.05rem 1.05rem 1.15rem;
+  display:flex;flex-direction:column}
+.req-h{display:flex;justify-content:space-between;gap:.6rem;align-items:baseline;
+  border-bottom:1px solid var(--rule);padding-bottom:.5rem;margin-bottom:.7rem}
+.req-id{font-family:var(--mono);font-size:.63rem;letter-spacing:.1em;font-weight:600;color:var(--blue)}
+.req-area{font-family:var(--mono);font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--graphite);text-align:right}
+.req h3{font-family:var(--disp);font-variation-settings:"wdth" 90,"wght" 640;font-size:1.06rem;
+  line-height:1.18;margin-bottom:.45rem}
+.req > p{font-size:.94rem;color:var(--graphite);margin-bottom:.85rem}
+.req-spec{margin:auto 0 0;display:grid;gap:1px;background:var(--rule);border-top:1px solid var(--rule)}
+.req-spec > div{background:var(--surface);display:grid;grid-template-columns:5.4rem 1fr;gap:.5rem;padding:.4rem 0 .38rem}
+.req-spec dt{font-family:var(--mono);font-size:.58rem;letter-spacing:.11em;text-transform:uppercase;color:var(--graphite);padding-top:.12rem}
+.req-spec dd{margin:0;font-family:var(--mono);font-size:.72rem;line-height:1.45;color:var(--ink)}
+.req-spec .ok dd{color:var(--green)}
+.req-spec .fail dt{color:var(--red)}
+.req-spec .fail dd{color:var(--red)}
+.empty{grid-column:1/-1;border:1px dashed var(--rule-strong);padding:2rem;text-align:center;
+  font-family:var(--mono);font-size:.75rem;color:var(--graphite);line-height:1.7}
+
+/* ---------- JT ---------- */
+.jt-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(1.5rem,4vw,3rem);align-items:start}
+.jt-card{border:1px solid var(--rule-strong);background:var(--surface);padding:1.5rem}
+.jt-sigla{font-family:var(--disp);font-variation-settings:"wdth" 68,"wght" 800;font-size:clamp(3.5rem,9vw,6.5rem);
+  line-height:.82;color:var(--blue);letter-spacing:-.02em;margin-bottom:.8rem}
+.jt-sigla span{color:var(--red)}
+.prog-list{list-style:none;margin:0;padding:0;display:grid;gap:1px;background:var(--rule-strong);border:1px solid var(--rule-strong)}
+.prog-list li{background:var(--surface);padding:1.05rem 1.1rem}
+.prog-list h4{font-family:var(--disp);font-variation-settings:"wdth" 88,"wght" 650;font-size:1rem;margin-bottom:.3rem}
+.prog-list p{font-size:.93rem;color:var(--graphite)}
+.nuc{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:1.1rem}
+.nuc span{font-family:var(--mono);font-size:.62rem;letter-spacing:.08em;border:1px solid var(--rule-strong);
+  padding:.3rem .5rem;color:var(--graphite);background:var(--surface)}
+
+/* ---------- partido / governação ---------- */
+.rules{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem}
+.rule-c{border-left:3px solid var(--blue);padding:.15rem 0 .15rem 1rem}
+.rule-c h4{font-family:var(--disp);font-variation-settings:"wdth" 88,"wght" 650;font-size:1rem;margin-bottom:.3rem}
+.rule-c p{font-size:.94rem;color:var(--graphite)}
+.selfdestruct{margin-top:2rem;border:2px solid var(--red);background:var(--surface);padding:1.5rem}
+.selfdestruct .lbl{color:var(--red)}
+.selfdestruct h3{font-family:var(--disp);font-variation-settings:"wdth" 80,"wght" 720;text-transform:uppercase;
+  font-size:clamp(1.2rem,2.6vw,1.7rem);line-height:1.02;margin:.5rem 0 .6rem}
+.selfdestruct p{max-width:64ch}
+
+/* ---------- objeções ---------- */
+details.q{border-bottom:1px solid var(--rule-strong)}
+details.q:first-of-type{border-top:1px solid var(--rule-strong)}
+details.q summary{list-style:none;cursor:pointer;padding:1.1rem 2.2rem 1.1rem 0;position:relative;
+  font-family:var(--disp);font-variation-settings:"wdth" 86,"wght" 620;font-size:clamp(1rem,2vw,1.2rem);line-height:1.25}
+details.q summary::-webkit-details-marker{display:none}
+details.q summary::after{content:"+";position:absolute;right:.3rem;top:50%;transform:translateY(-50%);
+  font-family:var(--mono);font-size:1.1rem;color:var(--red)}
+details.q[open] summary::after{content:"–"}
+details.q summary:hover{color:var(--blue)}
+.q-body{padding:0 0 1.4rem;max-width:70ch;color:var(--graphite)}
+.q-body p{margin-bottom:.7rem}
+
+/* ---------- aderir ---------- */
+.join-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,3rem);align-items:start}
+.field{display:block;margin-bottom:.9rem}
+.field .lbl{display:block;margin-bottom:.3rem}
+.field input,.field select,.field textarea{width:100%;font-family:var(--mono);font-size:.8rem;
+  padding:.6rem .65rem;border:1px solid var(--rule-strong);background:var(--surface);color:var(--ink)}
+.field textarea{min-height:90px;resize:vertical;line-height:1.5}
+.formnote{margin-top:.9rem;font-family:var(--mono);font-size:.63rem;line-height:1.6;color:var(--graphite)}
+#formstate{margin-top:.9rem;border:1px solid var(--red);border-left-width:3px;padding:.75rem .85rem;
+  font-family:var(--mono);font-size:.68rem;line-height:1.6;color:var(--red);background:var(--surface);display:none}
+#formstate.on{display:block}
+
+/* ---------- footer ---------- */
+footer{background:var(--blue-2);color:#93A8B4;padding:clamp(2.2rem,5vw,3.5rem) 0}
+footer .disclaimer{border:1px solid rgba(255,255,255,.2);padding:1.1rem;font-family:var(--mono);
+  font-size:.66rem;line-height:1.75;color:#B9C9D2;margin-bottom:1.8rem}
+footer .disclaimer b{color:#fff;font-weight:600}
+.foot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1.5rem;
+  font-family:var(--mono);font-size:.7rem;line-height:1.9}
+.foot-grid h5{font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;
+  color:#6E8896;margin:0 0 .5rem;font-weight:500}
+.foot-grid a{color:#B9C9D2;text-decoration:none;display:block}
+.foot-grid a:hover{color:#fff;text-decoration:underline}
+.foot-end{margin-top:2rem;padding-top:1.1rem;border-top:1px solid rgba(255,255,255,.16);
+  font-family:var(--mono);font-size:.62rem;letter-spacing:.06em;color:#6E8896;
+  display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .hero-grid,.jt-grid,.join-grid{grid-template-columns:1fr}
+  .sec-head{grid-template-columns:1fr;gap:.6rem}
+  .sec-num{border-top:0;border-left:2px solid var(--red);padding:0 0 0 .6rem}
+  .dark .sec-num{border-left-color:#E9A99F}
+  .brand-txt{display:none}
+  .filters{top:56px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.001ms!important;animation-duration:.001ms!important}
+  .rv{opacity:1;transform:none}
+}
+@media print{
+  .topbar,.filters,.hero-actions{display:none}
+  body{background:#fff}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#topo">
+      <span class="sigla">PT</span>
+      <span class="brand-txt">Partido Tecnocrata Português</span>
+    </a>
+    <nav class="nav" aria-label="Secções">
+      <a href="#principios">Princípios</a>
+      <a href="#metodo">Método</a>
+      <a href="#programa">Programa</a>
+      <a href="#jt">JT</a>
+      <a href="#partido">O partido</a>
+      <a href="#objecoes">Objeções</a>
+      <a href="#aderir">Aderir</a>
+    </nav>
+  </div>
+</header>
+
+<main id="topo">
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap">
+    <div class="stamp">
+      <span>Especificação de governo</span>
+      <span>Versão 1.0</span>
+      <span>Rascunho público</span>
+      <span class="hot">Sujeito a revisão com dados novos</span>
+    </div>
+
+    <div class="hero-grid">
+      <div>
+        <h1 class="hero-h">Portugal está fora de <em>especificação</em>.</h1>
+        <div class="hero-lead">
+          <p>Não é falta de vontade. É falta de método. Governa-se por anúncio, mede-se por manchete e ninguém regressa ao sítio para verificar se resultou.</p>
+          <p><strong>O Partido Tecnocrata Português propõe uma coisa simples e desconfortável: cada promessa escrita como um requisito.</strong> Com métrica, linha de base, alvo, prazo — e a condição em que admitimos ter falhado.</p>
+        </div>
+        <div class="hero-actions">
+          <a class="btn solid" href="#programa">Ler o programa</a>
+          <a class="btn" href="#metodo">Como decidimos</a>
+          <a class="btn" href="#aderir">Aderir</a>
+        </div>
+      </div>
+
+      <aside class="panel" aria-label="Painel de indicadores">
+        <div class="panel-h">
+          <span class="lbl">Leitura do país</span>
+          <span class="lbl">Atual / Alvo</span>
+        </div>
+
+        <div class="gauge" data-val="83" data-tgt="100" data-max="115">
+          <div class="gauge-top"><span class="gauge-name">PIB per capita (PPC), UE27 = 100</span>
+            <span class="gauge-val">83</span><span class="gauge-tgt">→ 100</span></div>
+          <div class="track"><div class="fill"></div><div class="tick"></div></div>
+        </div>
+
+        <div class="gauge" data-val="70" data-tgt="85" data-max="115">
+          <div class="gauge-top"><span class="gauge-name">Produtividade por hora, UE27 = 100</span>
+            <span class="gauge-val">70</span><span class="gauge-tgt">→ 85</span></div>
+          <div class="track"><div class="fill"></div><div class="tick"></div></div>
+        </div>
+
+        <div class="gauge" data-val="1.7" data-tgt="3" data-max="3.6">
+          <div class="gauge-top"><span class="gauge-name">Despesa em I&amp;D, % do PIB</span>
+            <span class="gauge-val">1,7</span><span class="gauge-tgt">→ 3,0</span></div>
+          <div class="track"><div class="fill"></div><div class="tick"></div></div>
+        </div>
+
+        <div class="gauge" data-val="71" data-tgt="95" data-max="100">
+          <div class="gauge-top"><span class="gauge-name">Eletricidade de origem renovável, %</span>
+            <span class="gauge-val">71</span><span class="gauge-tgt">→ 95</span></div>
+          <div class="track"><div class="fill"></div><div class="tick"></div></div>
+        </div>
+
+        <div class="gauge" data-val="30" data-tgt="12" data-max="40">
+          <div class="gauge-top"><span class="gauge-name">Ação cível em 1.ª instância, meses</span>
+            <span class="gauge-val">30</span><span class="gauge-tgt">→ 12</span></div>
+          <div class="track"><div class="fill"></div><div class="tick"></div></div>
+        </div>
+
+        <div class="gauge" data-val="25" data-tgt="50" data-max="60">
+          <div class="gauge-top"><span class="gauge-name">Fogos licenciados por ano, milhares</span>
+            <span class="gauge-val">25</span><span class="gauge-tgt">→ 50</span></div>
+          <div class="track"><div class="fill"></div><div class="tick"></div></div>
+        </div>
+
+        <p class="panel-note">Valores indicativos, de ordem de grandeza, para efeitos de discussão. Antes de qualquer publicação oficial, cada indicador leva fonte, data e método de cálculo — INE, Eurostat, DGPJ, PORDATA, REN/ERSE. Um número sem proveniência não é um argumento.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRINCÍPIOS ================= -->
+<section id="principios" class="sec-pad">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-num">Cláusulas 01–08</div>
+      <div>
+        <h2 class="sec-t">Oito cláusulas que nos obrigam</h2>
+        <p class="sec-sub">Não são valores abstratos. São regras que restringem o nosso próprio comportamento no poder — e pelas quais podem exigir-nos contas em tribunal de opinião pública, com os dados na mão.</p>
+      </div>
+    </div>
+
+    <div class="clauses rv">
+      <div class="clause">
+        <span class="clause-id">CL-01</span>
+        <h3>Nenhuma medida sem métrica</h3>
+        <p>Uma proposta que não diga o que vai medir, qual é o valor de partida e qual é o alvo não é uma política. É uma intenção. Não a votamos.</p>
+      </div>
+      <div class="clause">
+        <span class="clause-id">CL-02</span>
+        <h3>Toda a lei tem prazo de validade</h3>
+        <p>Cada diploma novo caduca ao fim de dez anos. Renovar exige uma avaliação que demonstre que funcionou. O silêncio revoga.</p>
+      </div>
+      <div class="clause">
+        <span class="clause-id">CL-03</span>
+        <h3>Piloto antes de nacional</h3>
+        <p>Medidas grandes começam pequenas, em território ou grupo definido, com comparação. Escalar sem ensaio é experimentar em dez milhões de pessoas sem lhes dizer.</p>
+      </div>
+      <div class="clause">
+        <span class="clause-id">CL-04</span>
+        <h3>O custo total, antes do voto</h3>
+        <p>Custo a dez anos, quem paga, quem beneficia e o que deixa de ser feito para isto ser feito. Publicado antes da votação, não depois da fatura.</p>
+      </div>
+      <div class="clause">
+        <span class="clause-id">CL-05</span>
+        <h3>Dados públicos por omissão</h3>
+        <p>O que o Estado mede pertence a quem o financia. Execução orçamental, contratos, listas de espera e tempos de licenciamento em formato aberto e legível por máquina.</p>
+      </div>
+      <div class="clause">
+        <span class="clause-id">CL-06</span>
+        <h3>Revogar antes de legislar</h3>
+        <p>Cada norma nova obriga a identificar duas que saem. A complexidade é um imposto invisível pago sobretudo por quem não tem advogado nem contabilista.</p>
+      </div>
+      <div class="clause">
+        <span class="clause-id">CL-07</span>
+        <h3>Competência verificável no cargo</h3>
+        <p>Perfil de função, critérios e currículo publicados para qualquer nomeação de direção. Confiança política não substitui saber fazer.</p>
+      </div>
+      <div class="clause">
+        <span class="clause-id">CL-08</span>
+        <h3>Erro admitido em público</h3>
+        <p>Quando uma medida falha, publicamos a análise do que correu mal antes de a corrigir. Um governo que nunca se engana é um governo que não está a medir.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MÉTODO ================= -->
+<section id="metodo" class="sec-pad dark">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-num">Processo</div>
+      <div>
+        <h2 class="sec-t">O ciclo de decisão</h2>
+        <p class="sec-sub">O que distingue um partido tecnocrata não é ter técnicos nas listas — todos têm. É submeter-se a um processo fixo, público, do qual não se pode sair só porque o resultado é politicamente inconveniente.</p>
+      </div>
+    </div>
+
+    <div class="pipe rv">
+      <div class="step">
+        <span class="step-n">Fase 1</span>
+        <h3>Diagnóstico</h3>
+        <p>Qual é o problema, quem é afetado, quanto custa não fazer nada. Com números datados e com fonte.</p>
+      </div>
+      <div class="step">
+        <span class="step-n">Fase 2</span>
+        <h3>Hipótese</h3>
+        <p>Que mecanismo faz melhorar o indicador, e porquê. Escrito antes do ensaio, para não se poder mudar depois.</p>
+      </div>
+      <div class="step">
+        <span class="step-n">Fase 3</span>
+        <h3>Ensaio</h3>
+        <p>Aplicação limitada com grupo de comparação, duração definida e critério de sucesso fixado à partida.</p>
+      </div>
+      <div class="step">
+        <span class="step-n">Fase 4</span>
+        <h3>Avaliação independente</h3>
+        <p>Feita por quem não desenhou a medida, com dados brutos disponíveis para réplica por terceiros.</p>
+      </div>
+      <div class="step">
+        <span class="step-n">Fase 5</span>
+        <h3>Escalar ou revogar</h3>
+        <p>Funcionou: alarga-se com o orçamento correspondente. Não funcionou: revoga-se e diz-se porquê. Não há terceira opção.</p>
+      </div>
+      <div class="step">
+        <span class="step-n">Fase 6</span>
+        <h3>Revisão periódica</h3>
+        <p>Ao fim de dez anos tudo volta à Fase 1. Nenhuma lei é permanente por inércia.</p>
+      </div>
+    </div>
+    <div class="loopback rv"><span>Retorno à Fase 1</span><span class="ln"></span><span>Caducidade automática · CL-02</span></div>
+  </div>
+</section>
+
+<!-- ================= PROGRAMA ================= -->
+<section id="programa" class="sec-pad">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-num">44 requisitos</div>
+      <div>
+        <h2 class="sec-t">Programa como especificação</h2>
+        <p class="sec-sub">Cada linha do programa tem identificador, métrica, linha de base, alvo com data e — o campo que nenhum partido escreve — a condição de falha. Filtre por área ou procure por palavra.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="filters">
+    <div class="wrap filters-in">
+      <button class="chip" data-f="all" aria-pressed="true">Todas</button>
+      <button class="chip" data-f="EST" aria-pressed="false">Estado</button>
+      <button class="chip" data-f="ECO" aria-pressed="false">Economia</button>
+      <button class="chip" data-f="ENE" aria-pressed="false">Energia</button>
+      <button class="chip" data-f="HAB" aria-pressed="false">Habitação</button>
+      <button class="chip" data-f="EDU" aria-pressed="false">Educação</button>
+      <button class="chip" data-f="SAU" aria-pressed="false">Saúde</button>
+      <button class="chip" data-f="JUS" aria-pressed="false">Justiça</button>
+      <button class="chip" data-f="MOB" aria-pressed="false">Mobilidade</button>
+      <button class="chip" data-f="DEM" aria-pressed="false">Demografia</button>
+      <button class="chip" data-f="TER" aria-pressed="false">Território</button>
+      <button class="chip" data-f="EUR" aria-pressed="false">Europa e defesa</button>
+      <input class="search" id="q" type="search" placeholder="procurar requisito…" aria-label="Procurar requisito">
+      <span class="count" id="count">44 de 44</span>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="reqs" id="reqs">
+
+      <!-- ESTADO -->
+      <article class="req" data-area="EST">
+        <div class="req-h"><span class="req-id">REQ-EST-01</span><span class="req-area">Estado</span></div>
+        <h3>Ficha de impacto antes do voto</h3>
+        <p>Nenhuma proposta de lei sobe a votação final sem uma ficha com custo a dez anos, quem paga, quem beneficia e como se vai medir o efeito.</p>
+        <dl class="req-spec">
+          <div><dt>Métrica</dt><dd>% de diplomas votados com ficha publicada</dd></div>
+          <div><dt>Base</dt><dd>Residual</dd></div>
+          <div class="ok"><dt>Alvo</dt><dd>100% até 2028</dd></div>
+          <div class="fail"><dt>Falha se</dt><dd>Um único diploma for votado sem ficha</dd></div>
+        </dl>
+      </article>
+
+      <article class="req" data-area="EST">
+        <div class="req-h"><span class="req-id">REQ-EST-02</span><span class="req-area">Estado</span></div>
+        <h3>Caducidade da legislação</h3>
+        <p>Prazo máximo de dez anos para diplomas novos. Renovar exige avaliação ex-post favorável, publicada com antecedência.</p>
+        <dl class="req-spec">
+          <div><dt>Métrica</dt><dd>Volume de legislação em vigor</dd></div>
+          <div><dt>Base</dt><dd>2026 = 100</dd></div>
+          <div class="ok"><dt>Alvo</dt><dd>−25% até 2036</dd></div>
+          <div class="fail"><dt>Falha se</dt><dd>O acervo crescer em dois anos seguidos</dd></div>
+        </dl>
+      </article>
+
+      <article class="req" data-area="EST">
+        <div class="req-h"><span class="req-id">REQ-EST-03</span><span class="req-area">Estado</span></div>
+        <h3>Só uma vez</h3>
+        <p>Proibido pedir ao cidadão ou à empresa um dado que o Estado já tem. Interoperabilidade obrigatória entre organismos, com sanção para quem não a cumpre.</p>
+        <dl class="req-spec">
+          <div><dt>Métrica</dt><dd>Serviços que exigem documentos já detidos pelo Estado</dd></div>
+          <div><dt>Base</dt><dd>Maioria dos serviços presenciais</dd></div>
+          <div class="ok"><dt>Alvo</dt><dd>Zero até 2030</dd></div>
+          <div class="fail"><dt>Falha se</dt><dd>Persistirem certidões em papel entre serviços públicos</dd></div>
+        </dl>
+      </article>
+
+      <article class="req" data-area="EST">
+        <div class="req-h"><span class="req-id">REQ-EST-04</span><span class="req-area">Estado</span></div>
+        <h3>Direção pública por concurso</h3>
+        <p>Perfil de função, critérios de seleção e currículo publicados para todos os cargos de direção, com avaliação anual contra metas divulgadas no início do mandato.</p>
+        <dl class="req-spec">
+          <div><dt>Métrica</dt><dd>% de cargos providos por concurso documentado</dd></div>
+          <div><dt>Base</dt><dd>Substituições em regime de substituição generalizadas</dd></div>
+          <div class="ok"><dt>Alvo</dt><dd>95% até 2029</dd></div>
+          <div class="fail"><dt>Falha se</dt><dd>Houver nomeação sem critérios publicados</dd></div>
+        </dl>
+      </article>
+
+      <article class="req" data-area="EST">
+        <div class="req-h"><span class="req-id">REQ-EST-05</span><span class="req-area">Estado</span></div>
+        <h3>Contas abertas ao nível da transação</h3>
+        <p>Execução orçamental e contratação pública em interface aberta, atualizada diariamente, com identificação de adjudicatário e beneficiário efetivo.</p>
+        <dl class="req-spec">
+          <div><dt>Métrica</dt><dd>Latência entre despesa e publicação</dd></div>
+          <div><dt>Base</dt><dd>Meses, em formato agregado</dd></div>
+          <div class="ok"><dt>Alvo</dt><dd>24 horas, ao nível do contrato, até 2028</dd></div>
+          <div class="fail"><dt>Falha se</dt><dd>Existirem rubricas materiais fora do painel</dd></div>
+        </dl>
+      </article>
+
+      <!-- ECONOMIA -->
+      <article class="req" data-area="ECO">
+        <div class="req-h"><span class="req-id">REQ-ECO-01</span><span class="req-area">Economia</span></div>
+        <h3>Convergência de produtividade</h3>
+        <p>O indicador-mãe do país. Tudo o resto — salários, pensões, serviços públicos — é derivado dele. Trata-se como tal, com relatório trimestral ao Parlamento.</p>
+        <dl class="req-spec">
+          <div><dt>Métrica</dt><dd>VAB por hora trabalhada face à UE27</dd></div>
+          <div><dt>Base</dt><dd>≈ 70 (UE27 = 100)</dd></div>
+          <div class="ok"><dt>Alvo</dt><dd>85 até 2035</dd></div>
+          <div class="fail"><dt>Falha se</dt><dd>A distância não fechar 1 p.p. por ano em média móvel</dd></div>
+        </dl>
+      </article>
+
+      <article class="req" data-area="ECO">
+        <div class="req-h"><span class="req-id">REQ-ECO-02</span><span class="req-area">Economia</span></div>
+        <h3>IRC simples, investimento dedutível de imediato</h3>
+        <p>Taxa única sem derramas nem escalões, dedução integral do investimento no ano em que é feito, e eliminação da esmagadora maioria dos benefícios setoriais que só quem tem consultor consegue usar.</p>
+        <dl class="req-spec">
+          <div><dt>Métrica</dt><dd>Número de regimes de benefício fiscal em vigor</dd></div>
+          <div><dt>Base</dt><dd>Várias centenas</dd></div>
+          <div class="ok"><dt>Alvo</dt><dd>−70% até 2031, a receita neutra</dd></div>
+          <div class="fail"><dt>Falha se</dt><dd>A carga fiscal das PME subir em termos efetivos</dd></div>
+        </dl>
+      </article>
+
+      <article class="req" data-area="ECO">
+        <div class="req-h"><span class="req-id">REQ-ECO-03</span><span class="req-area">Economia</span></div>
+        <h3>IRS previsível e automático</h3>
+        <p>Código reescrito de raiz, declaração automática para a larga maioria dos contribuintes e indexação dos escalões à inflação por regra, sem depender de negociação orçamental anual.</p>
+        <dl class="req-spec">
+          <div><dt>Métrica</dt><dd>% de contribuintes com declaração automática</dd></div>
+          <div><dt>Base</dt><dd>Cerca de um terço</dd></div>
+          <div class="ok"><dt>Alvo</dt><dd>90% até 2030</dd></div>
+          <div class="fail"><dt>Falha se</dt><dd>Os escalões forem congelados em qualquer ano</dd></div>
+        </dl>
+      </article>
+
+      <article class="req" data-area="ECO">
+        <div class="req-h"><span class="req-id">REQ-ECO-04</span><span class="req-area">Economia</span></div>
+        <h3>Licenciar por prazo, não por despacho</h3>
+        <p>Prazo legal com relógio público por entidade. Esgotado o prazo, o pedido considera-se deferido sob responsabilidade técnica de quem subscreve o projeto.</p>
+        <dl class="req-spec">
+          <div><dt>Métrica</dt><dd>Tempo mediano de licenciamento industrial</dd></div>
+          <div><dt>Base</dt><dd>Superior a um ano em muitos casos</dd></div>
+          <div class="ok"><dt>Alvo</dt><dd>90 dias até 2029</dd></div>
+          <div class="fail"><dt>Falha se</dt><dd>O tempo mediano subir em qualquer entidade licenciadora</dd></div>
+        </dl>
+      </article>
+
+      <!-- ENERGIA -->
+      <article class="req" data-area="ENE">
+        <div class="req-h"><span class="req-id">REQ-ENE-01</span><span class="req-area">Energia</span></div>
+        <h3>A rede antes da nova potência</h3>
+        <p>A limitação já não é produzir; é ligar e escoar. Mapa de capacidade disponível por subestação, publicado e atualizado, e fim da fila de espera opaca para ligação.</p>
+        <dl class="req-spec">
+          <div><dt>Métrica</dt><dd>Prazo mediano de ligação de nova capacidade</dd></div>
+          <div><dt>Base</dt><dd>Superior a 24 meses</dd></div>
+          <div class="ok"><dt>Alvo</dt><dd>Menos de 9 meses até 2030</dd></div>
+          <div class="fail"><dt>Falha se</dt><dd>A fila de pedidos pendentes crescer num ano civil</dd></div>
+        </dl>
+      </article>
+
+      <article class="req" data-area="ENE">
+        <div class="req-h"><span class="req-id">REQ-ENE-02</span><span class="req-area">Energia</span></div>
+        <h3>Armazenamento e flexibilidade remunerada</h3>
+        <p>Sem armazenamento, cada hora de sol a mais é energia deitada fora. Mercado de flexibilidade aberto a baterias domésticas, veículos elétricos e indústria.</p>
+        <dl class="req-spec">
+          <div><dt>Métrica</dt><dd>Potência de armazenamento ligada e energia renovável desperdiçada</dd></div>
+          <div><dt>Base</dt><dd>Bombagem existente, pouca bateria em rede</dd></div>
+          <div class="ok"><dt>Alvo</dt><dd>4 GW de armazenamento até 2032</dd></div>
+          <div class="fail"><dt>Falha se</dt><dd>O desperdício renovável exceder 3% da produção anual</dd></div>
+        </dl>
+      </article>
+
+      <article class="req" data-area="ENE">
+        <div class="req-h"><span class="req-id">REQ-ENE-03</span><span class="req-area">Energia</span></div>
+        <h3>Fim da ilha energética ibérica</h3>
+        <p>Enquanto a interligação com o resto da Europa for marginal, a Península paga preços de ilha. Prioridade diplomática permanente, com posição portuguesa publicada em cada Conselho.</p>
+        <dl class="req-spec">
+          <div><dt>Métrica</dt><dd>Capacidade de interligação face à potência instalada</dd></div>
+          <div><dt>Base</dt><dd>Poucos pontos percentuais com França</dd></div>
+          <div class="ok"><dt>Alvo</dt><dd>15% até 2035</dd></div>
+          <div class="fail"><dt>Falha se</dt><dd>Portugal deixar de apresentar posição escrita em Conselho de Energia</dd></div>
+        </dl>
+      </article>
+
+      <article class="req" data-area="ENE">
+        <div class="req-h"><span class="req-id">REQ-ENE-04</span><span class="req-area">Energia</span></div>
+        <h3>Decidir sobre o nuclear com números</h3>
+        <p>Não é um compromisso de construir. É o compromisso de parar de decidir por reflexo: estudo independente sobre reatores modulares, com custo nivelado, calendário, resíduos e comparação honesta com as alternativas.</p>
+        <dl class="req-spec">
+          <div><dt>Métrica</dt><dd>Publicação do estudo e do respetivo debate parlamentar</dd></div>
+          <div><dt>Base</dt><dd>Debate sem avaliação técnica nacional</dd></div>
+          <div class="ok"><dt>Alvo</dt><dd>Estudo publicado até 2028</dd></div>
+          <div class="fail"><dt>Falha se</dt><dd>A conclusão for anunciada antes de o estudo existir</dd></div>
+        </dl>
+      </article>
+
+      <article class="req" data-area="ENE">
+        <div class="req-h"><span class="req-id">REQ-ENE-05</span><span class="req-area">Energia</span></div>
+        <h3>Reabilitar o edificado, não só produzir</h3>
+        <p>O parque habitacional português é dos mais ineficientes da Europa ocidental. Renovação profunda com financiamento reembolsável pela poupança na fatura.</p>
+        <dl class="req-spec">
+          <div><dt>Métrica</dt><dd>Fogos com renovação energética profunda por ano</dd></div>
+          <div><dt>Base</dt><dd>Alguns milhares</dd></div>
+          <div class="ok"><dt>Alvo</dt><dd>50 mil por ano até 2032</dd></div>
+          <div class="fail"><dt>Falha se</dt><dd>A pobreza energética medida não descer</dd></div>
+        </dl>
+      </article>
+
+      <!-- HABITAÇÃO -->
+      <article class="req" data-area="HAB">
+        <div class="req-h"><span class="req-id">REQ-HAB-01</span><span class="req-area">Habitação</span></div>
+        <h3>Duplicar a construção nova</h3>
+        <p>Não há política de habitação sem casas. Tudo o resto — apoios, tetos, isenções — redistribui escassez.</p>
+        <dl class="req-spec">
+          <div><dt>Métrica</dt><dd>Fogos licenciados por ano</dd></div>
+          <div><dt>Base</dt><dd>≈ 25 mil</dd></div>
+          <div class="ok"><dt>Alvo</dt><dd>50 mil por ano até 2032</dd></div>
+          <div class="fail"><dt>Falha se</dt><dd>O rácio preço/rendimento mediano não descer</dd></div>
+        </dl>
+      </article>
+
+      <article class="req" data-area="HAB">
+        <div class="req-h"><span class="req-id">REQ-HAB-02</span><span class="req-area">Habitação</span></div>
+        <h3>Solo que responde ao preço</h3>
+        <p>Regra automática: quando o preço mediano de um concelho ultrapassa um múltiplo definido do rendimento mediano local, aciona-se a revisão do plano diretor com expansão de solo urbanizável junto a transporte existente.</p>
+        <dl class="req-spec">
+          <div><dt>Métrica</dt><dd>Rácio preço mediano / rendimento mediano por concelho</dd></div>
+          <div><dt>Base</dt><dd>Muito acima de 10 nas áreas metropolitanas</dd></div>
+          <div class="ok"><dt>Alvo</dt><dd>Abaixo de 8 até 2035</dd></div>
+          <div class="fail"><dt>Falha se</dt><dd>A regra for suspensa por decisão discricionária</dd></div>
+        </dl>
+      </article>
+
+      <article class="req" data-area="HAB">
+        <div class="req-h"><span class="req-id">REQ-HAB-03</span><span class="req-area">Habitação</span></div>
+        <h3>Relógio público em cada câmara</h3>
+        <p>Cada município publica o tempo mediano de licenciamento urbanístico e a percentagem de processos fora de prazo. A comparação entre municípios é a pressão.</p>
+        <dl class="req-spec">
+          <div><dt>Métrica</dt><dd>Tempo mediano até licença de construção</dd></div>
+          <div><dt>Base</dt><dd>Frequentemente acima de 12 meses</dd></div>
+          <div class="ok"><dt>Alvo</dt><dd>90 dias até 2030</dd></div>
+          <div class="fail"><dt>Falha se</dt><dd>Algum município não publicar durante dois trimestres</dd></div>
+        </dl>
+      </article>
+
+      <article class="req" data-area="HAB">
+        <div class="req-h"><span class="req-id">REQ-HAB-04</span><span class="req-area">Habitação</span></div>
+        <h3>Arrendamento com risco calculável</h3>
+        <p>Contrato-tipo, resolução de incumprimento em prazo curto e garantia pública de renda mediante contrapartidas. Casas vazias por medo do tribunal são casas que o país já pagou e não usa.</p>
+        <dl class="req-spec">
+          <div><dt>Métrica</dt><dd>Prazo mediano de resolução de despejo por incumprimento</dd></div>
+          <div><dt>Base</dt><dd>Vários anos</dd></div>
+          <div class="ok"><dt>Alvo</dt><dd>120 dias até 2031</dd></div>
+          <div class="fail"><dt>Falha se</dt><dd>O número de fogos vagos em zona de pressão não descer</dd></div>
+        </dl>
+      </article>
+
+      <article class="req" data-area="HAB">
+        <div class="req-h"><span class="req-id">REQ-HAB-05</span><span class="req-area">Habitação</span></div>
+        <h3>Construção industrializada certificada</h3>
+        <p>Normalização e certificação de módulos construtivos, com compras públicas agregadas a servir de mercado de arranque. Construir mais barato exige produzir, não improvisar em estaleiro.</p>
+        <dl class="req-spec">
+          <div><dt>Métrica</dt><dd>Custo por m² de habitação pública nova</dd></div>
+          <div><dt>Base</dt><dd>2026 = referência</dd></div>
+          <div class="ok"><dt>Alvo</dt><dd>−20% em termos reais até 2033</dd></div>
+          <div class="fail"><dt>Falha se</dt><dd>O custo real por m² subir sem justificação de mercado</dd></div>
+        </dl>
+      </article>
+
+      <!-- EDUCAÇÃO -->
+      <article class="req" data-area="EDU">
+        <div class="req-h"><span class="req-id">REQ-EDU-01</span><span class="req-area">Educação</span></div>
+        <h3>Medir a leitura e o cálculo cedo</h3>
+        <p>Avaliação censitária de leitura e matemática no 2.º, 5.º e 8.º anos, com apoio adicional acionado automaticamente para o aluno abaixo do limiar — não para ranquear escolas, para encontrar quem está a ficar para trás enquanto ainda dá para recuperar.</p>
+        <dl class="req-spec">
+          <div><dt>Métrica</dt><dd>% de alunos abaixo do nível mínimo de proficiência</dd></div>
+          <div><dt>Base</dt><dd>Cerca de um quinto a um quarto</dd></div>
+          <div class="ok"><dt>Alvo</dt><dd>Metade do valor de base até 2035</dd></div>
+          <div class="fail"><dt>Falha se</dt><dd>A desigualdade entre escolas aumentar</dd></div>
+        </dl>
+      </article>
+
+      <article class="req" data-area="EDU">
+        <div class="req-h"><span class="req-id">REQ-EDU-02</span><span class="req-area">Educação</span></div>
+        <h3>Colocar professores onde faltam</h3>
+        <p>Compensação de deslocação e alojamento indexada à carência real de docentes por escola e disciplina, revista todos os anos com base em vagas por preencher.</p>
+        <dl class="req-spec">
+          <div><dt>Métrica</dt><dd>Alunos sem professor a alguma disciplina no início do ano</dd></div>
+          <div><dt>Base</dt><dd>Dezenas de milhares</dd></div>
+          <div class="ok"><dt>Alvo</dt><dd>Menos de 5 mil até 2030</dd></div>
+          <div class="fail"><dt>Falha se</dt><dd>O número subir em dois anos letivos consecutivos</dd></div>
+        </dl>
+      </article>
+
+      <article class="req" data-area="EDU">
+        <div class="req-h"><span class="req-id">REQ-EDU-03</span><span class="req-area">Educação</span></div>
+        <h3>Investigação com contrato, não com bolsa perpétua</h3>
+        <p>Chegar a 3% do PIB em I&amp;D com metade de origem privada, e substituir a precariedade de bolseiro de longa duração por contratos de investigação com carreira.</p>
+        <dl class="req-spec">
+          <div><dt>Métrica</dt><dd>Despesa em I&amp;D em % do PIB e peso do financiamento privado</dd></div>
+          <div><dt>Base</dt><dd>≈ 1,7%</dd></div>
+          <div class="ok"><dt>Alvo</dt><dd>3,0% até 2035</dd></div>
+          <div class="fail"><dt>Falha se</dt><dd>O crescimento vier só da despesa pública</dd></div>
+        </dl>
+      </article>
+
+      <article class="req" data-area="EDU">
+        <div class="req-h"><span class="req-id">REQ-EDU-04</span><span class="req-area">Educação</span></div>
+        <h3>Cada curso com o seu resultado à vista</h3>
+        <p>Empregabilidade e salário mediano por curso e instituição, ao primeiro, terceiro e quinto ano após conclusão. Escolher aos dezoito anos sem esta informação é decidir às escuras.</p>
+        <dl class="req-spec">
+          <div><dt>Métrica</dt><dd>% de pares curso-instituição com dados publicados</dd></div>
+          <div><dt>Base</dt><dd>Parcial e disperso</dd></div>
+          <div class="ok"><dt>Alvo</dt><dd>100% até 2029</dd></div>
+          <div class="fail"><dt>Falha se</dt><dd>Os dados forem publicados sem permitir comparação</dd></div>
+        </dl>
+      </article>
+
+      <!-- SAÚDE -->
+      <article class="req" data-area="SAU">
+        <div class="req-h"><span class="req-id">REQ-SAU-01</span><span class="req-area">Saúde</span></div>
+        <h3>O tempo de espera é o indicador</h3>
+        <p>Publicação semanal por unidade e especialidade. Ultrapassado o tempo máximo de resposta garantido, o utente é automaticamente encaminhado e o custo corre por conta do sistema, não do doente.</p>
+        <dl class="req-spec">
+          <div><dt>Métrica</dt><dd>% de consultas e cirurgias dentro do tempo garantido</dd></div>
+          <div><dt>Base</dt><dd>Incumprimento significativo em várias especialidades</dd></div>
+          <div class="ok"><dt>Alvo</dt><dd>95% até 2032</dd></div>
+          <div class="fail"><dt>Falha se</dt><dd>Alguma unidade deixar de publicar</dd></div>
+        </dl>
+      </article>
+
+      <article class="req" data-area="SAU">
+        <div class="req-h"><span class="req-id">REQ-SAU-02</span><span class="req-area">Saúde</span></div>
+        <h3>Registo de saúde único e portátil</h3>
+        <p>Um só registo clínico, acessível ao próprio, transportável entre público, privado e social, com registo de quem consultou o quê e quando.</p>
+        <dl class="req-spec">
+          <div><dt>Métrica</dt><dd>% de episódios clínicos no registo unificado</dd></div>
+          <div><dt>Base</dt><dd>Fragmentado por sistema</dd></div>
+          <div class="ok"><dt>Alvo</dt><dd>90% até 2031</dd></div>
+          <div class="fail"><dt>Falha se</dt><dd>Houver acesso sem registo de auditoria</dd></div>
+        </dl>
+      </article>
+
+      <article class="req" data-area="SAU">
+        <div class="req-h"><span class="req-id">REQ-SAU-03</span><span class="req-area">Saúde</span></div>
+        <h3>Financiar resultado, não atividade</h3>
+        <p>Pagamento hospitalar ajustado ao risco do doente e ao desfecho clínico, com auditoria independente. Pagar por episódio premeia quem repete, não quem resolve.</p>
+        <dl class="req-spec">
+          <div><dt>Métrica</dt><dd>% do orçamento hospitalar associado a desfecho</dd></div>
+          <div><dt>Base</dt><dd>Marginal</dd></div>
+          <div class="ok"><dt>Alvo</dt><dd>30% até 2033</dd></div>
+          <div class="fail"><dt>Falha se</dt><dd>Aumentar a seleção adversa de doentes complexos</dd></div>
+        </dl>
+      </article>
+
+      <article class="req" data-area="SAU">
+        <div class="req-h"><span class="req-id">REQ-SAU-04</span><span class="req-area">Saúde</span></div>
+        <h3>Saúde mental nos cuidados primários</h3>
+        <p>Primeira consulta em menos de 30 dias no centro de saúde, com psicólogo em equipa e via de encaminhamento definida.</p>
+        <dl class="req-spec">
+          <div><dt>Métrica</dt><dd>Tempo até primeira consulta de psicologia</dd></div>
+          <div><dt>Base</dt><dd>Vários meses, com forte assimetria regional</dd></div>
+          <div class="ok"><dt>Alvo</dt><dd>30 dias até 2031</dd></div>
+          <div class="fail"><dt>Falha se</dt><dd>A assimetria entre regiões aumentar</dd></div>
+        </dl>
+      </article>
+
+      <!-- JUSTIÇA -->
+      <article class="req" data-area="JUS">
+        <div class="req-h"><span class="req-id">REQ-JUS-01</span><span class="req-area">Justiça</span></div>
+        <h3>O prazo faz parte do direito</h3>
+        <p>Uma decisão certa ao fim de seis anos já não é justiça; é arqueologia. O tempo do processo passa a ser objetivo explícito do sistema, com recursos afetados em função dele.</p>
+        <dl class="req-spec">
+          <div><dt>Métrica</dt><dd>Duração mediana de ação declarativa cível em 1.ª instância</dd></div>
+          <div><dt>Base</dt><dd>≈ 30 meses</dd></div>
+          <div class="ok"><dt>Alvo</dt><dd>12 meses até 2034</dd></div>
+          <div class="fail"><dt>Falha se</dt><dd>A mediana subir em qualquer comarca por dois anos</dd></div>
+        </dl>
+      </article>
+
+      <article class="req" data-area="JUS">
+        <div class="req-h"><span class="req-id">REQ-JUS-02</span><span class="req-area">Justiça</span></div>
+        <h3>Painel público de pendências</h3>
+        <p>Pendências, entradas e findos por tribunal e por secção, atualizados mensalmente e em formato aberto. Sem visibilidade não há gestão, só queixa.</p>
+        <dl class="req-spec">
+          <div><dt>Métrica</dt><dd>Cobertura e atraso de publicação do painel</dd></div>
+          <div><dt>Base</dt><dd>Estatística agregada e tardia</dd></div>
+          <div class="ok"><dt>Alvo</dt><dd>Cobertura total, atraso máximo de 30 dias, até 2029</dd></div>
+          <div class="fail"><dt>Falha se</dt><dd>Os dados forem publicados sem permitir série temporal</dd></div>
+        </dl>
+      </article>
+
+      <article class="req" data-area="JUS">
+        <div class="req-h"><span class="req-id">REQ-JUS-03</span><span class="req-area">Justiça</span></div>
+        <h3>Criminalidade económica com prazo</h3>
+        <p>Equipas mistas permanentes de investigadores, peritos financeiros e informáticos, e prazos máximos de inquérito com consequência processual definida.</p>
+        <dl class="req-spec">
+          <div><dt>Métrica</dt><dd>Duração mediana de inquérito em criminalidade económico-financeira</dd></div>
+          <div><dt>Base</dt><dd>Anos, frequentemente até à prescrição</dd></div>
+          <div class="ok"><dt>Alvo</dt><dd>Reduzir para metade até 2034</dd></div>
+          <div class="fail"><dt>Falha se</dt><dd>A taxa de prescrição não descer</dd></div>
+        </dl>
+      </article>
+
+      <article class="req" data-area="JUS">
+        <div class="req-h"><span class="req-id">REQ-JUS-04</span><span class="req-area">Justiça</span></div>
+        <h3>Cortar atos processuais sem valor</h3>
+        <p>Revisão do processo civil e penal para eliminar formalidades que não acrescentam prova nem garantia, validada com cronometragem real de tribunais-piloto antes de generalizar.</p>
+        <dl class="req-spec">
+          <div><dt>Métrica</dt><dd>Número mediano de atos por processo</dd></div>
+          <div><dt>Base</dt><dd>Medição a realizar em 2027</dd></div>
+          <div class="ok"><dt>Alvo</dt><dd>−30% até 2034, sem perda de garantias</dd></div>
+          <div class="fail"><dt>Falha se</dt><dd>A taxa de revogação em recurso aumentar</dd></div>
+        </dl>
+      </article>
+
+      <!-- MOBILIDADE -->
+      <article class="req" data-area="MOB">
+        <div class="req-h"><span class="req-id">REQ-MOB-01</span><span class="req-area">Mobilidade</span></div>
+        <h3>Alta velocidade com desvio publicado</h3>
+        <p>Ligação Lisboa–Porto e ligações a Espanha com custo e calendário públicos desde o primeiro dia, e relatório trimestral de desvio face à linha de base aprovada.</p>
+        <dl class="req-spec">
+          <div><dt>Métrica</dt><dd>Desvio acumulado de custo e prazo</dd></div>
+          <div><dt>Base</dt><dd>Linha de base aprovada em 2027</dd></div>
+          <div class="ok"><dt>Alvo</dt><dd>Desvio inferior a 15%</dd></div>
+          <div class="fail"><dt>Falha se</dt><dd>Um trimestre passar sem relatório publicado</dd></div>
+        </dl>
+      </article>
+
+      <article class="req" data-area="MOB">
+        <div class="req-h"><span class="req-id">REQ-MOB-02</span><span class="req-area">Mobilidade</span></div>
+        <h3>Mercadorias em bitola europeia até aos portos</h3>
+        <p>De pouco serve exportar bem se a carga tem de mudar de comboio na fronteira. Eletrificação e bitola compatível nos corredores até Sines, Leixões e Setúbal.</p>
+        <dl class="req-spec">
+          <div><dt>Métrica</dt><dd>% de mercadoria movimentada por ferrovia</dd></div>
+          <div><dt>Base</dt><dd>Baixa face à média europeia</dd></div>
+          <div class="ok"><dt>Alvo</dt><dd>Duplicar até 2035</dd></div>
+          <div class="fail"><dt>Falha se</dt><dd>Persistir rutura de bitola em corredor prioritário</dd></div>
+        </dl>
+      </article>
+
+      <article class="req" data-area="MOB">
+        <div class="req-h"><span class="req-id">REQ-MOB-03</span><span class="req-area">Mobilidade</span></div>
+        <h3>Decisões de infraestrutura não se reabrem sem dados novos</h3>
+        <p>Uma vez tomada com estudo público, uma decisão de grande infraestrutura só se reabre mediante facto novo demonstrado. O custo de meio século de indecisão é maior do que o de qualquer escolha razoável.</p>
+        <dl class="req-spec">
+          <div><dt>Métrica</dt><dd>Número de reversões de decisão sem facto novo</dd></div>
+          <div><dt>Base</dt><dd>Recorrente</dd></div>
+          <div class="ok"><dt>Alvo</dt><dd>Zero</dd></div>
+          <div class="fail"><dt>Falha se</dt><dd>Houver uma única reversão sem fundamento técnico publicado</dd></div>
+        </dl>
+      </article>
+
+      <article class="req" data-area="MOB">
+        <div class="req-h"><span class="req-id">REQ-MOB-04</span><span class="req-area">Mobilidade</span></div>
+        <h3>Custo por quilómetro comparado com a Europa</h3>
+        <p>Todas as grandes empreitadas públicas publicam custo por quilómetro ou por unidade funcional, comparado com obras equivalentes noutros países da UE. Onde formos caros, explica-se porquê.</p>
+        <dl class="req-spec">
+          <div><dt>Métrica</dt><dd>Custo unitário face à mediana de pares europeus</dd></div>
+          <div><dt>Base</dt><dd>Não sistematicamente publicado</dd></div>
+          <div class="ok"><dt>Alvo</dt><dd>Publicação universal a partir de 2028</dd></div>
+          <div class="fail"><dt>Falha se</dt><dd>Uma empreitada acima de limiar não publicar comparação</dd></div>
+        </dl>
+      </article>
+
+      <!-- DEMOGRAFIA -->
+      <article class="req" data-area="DEM">
+        <div class="req-h"><span class="req-id">REQ-DEM-01</span><span class="req-area">Demografia</span></div>
+        <h3>Tornar o regresso racional</h3>
+        <p>Centenas de milhares de portugueses qualificados vivem fora. O objetivo não é apelar ao sentimento; é remover as razões concretas para ficar lá — casa, escola, reconhecimento de qualificações e progressão.</p>
+        <dl class="req-spec">
+          <div><dt>Métrica</dt><dd>Saldo migratório de residentes 25–39 com ensino superior</dd></div>
+          <div><dt>Base</dt><dd>Negativo em coortes qualificadas</dd></div>
+          <div class="ok"><dt>Alvo</dt><dd>Positivo e sustentado a partir de 2032</dd></div>
+          <div class="fail"><dt>Falha se</dt><dd>A emigração de recém-licenciados não abrandar</dd></div>
+        </dl>
+      </article>
+
+      <article class="req" data-area="DEM">
+        <div class="req-h"><span class="req-id">REQ-DEM-02</span><span class="req-area">Demografia</span></div>
+        <h3>Imigração dimensionada à capacidade</h3>
+        <p>Entradas calibradas por indicadores de escassez setorial e por capacidade instalada de habitação, escola e saúde, com decisão de estatuto em prazo curto. Um sistema que demora anos a decidir não é rigoroso, é apenas mau.</p>
+        <dl class="req-spec">
+          <div><dt>Métrica</dt><dd>Prazo mediano de decisão sobre estatuto de residência</dd></div>
+          <div><dt>Base</dt><dd>Pendências em larga escala</dd></div>
+          <div class="ok"><dt>Alvo</dt><dd>90 dias até 2030, com pendência residual</dd></div>
+          <div class="fail"><dt>Falha se</dt><dd>A pendência voltar a acumular acima de um limiar definido</dd></div>
+        </dl>
+      </article>
+
+      <article class="req" data-area="DEM">
+        <div class="req-h"><span class="req-id">REQ-DEM-03</span><span class="req-area">Demografia</span></div>
+        <h3>Creche é vaga, não é direito no papel</h3>
+        <p>O direito à creche gratuita só existe se houver lugar à distância de deslocação razoável. Mede-se a vaga efetiva, não o diploma.</p>
+        <dl class="req-spec">
+          <div><dt>Métrica</dt><dd>% de crianças com vaga a menos de 15 minutos de casa</dd></div>
+          <div><dt>Base</dt><dd>Cobertura desigual, insuficiente nas áreas de maior procura</dd></div>
+          <div class="ok"><dt>Alvo</dt><dd>95% até 2032</dd></div>
+          <div class="fail"><dt>Falha se</dt><dd>Existir concelho abaixo de 80%</dd></div>
+        </dl>
+      </article>
+
+      <article class="req" data-area="DEM">
+        <div class="req-h"><span class="req-id">REQ-DEM-04</span><span class="req-area">Demografia</span></div>
+        <h3>Pensões ajustadas por regra, não por crise</h3>
+        <p>Relatório de sustentabilidade a cinquenta anos publicado todos os anos, com parâmetros que se ajustam automaticamente à esperança de vida e ao rácio de dependência. A alternativa é o corte de emergência, sempre pior e sempre mais tarde.</p>
+        <dl class="req-spec">
+          <div><dt>Métrica</dt><dd>Saldo projetado do sistema a 50 anos</dd></div>
+          <div><dt>Base</dt><dd>Deficitário nas projeções de longo prazo</dd></div>
+          <div class="ok"><dt>Alvo</dt><dd>Equilíbrio projetado sem corte discricionário</dd></div>
+          <div class="fail"><dt>Falha se</dt><dd>Um ano passar sem publicação do relatório</dd></div>
+        </dl>
+      </article>
+
+      <!-- TERRITÓRIO -->
+      <article class="req" data-area="TER">
+        <div class="req-h"><span class="req-id">REQ-TER-01</span><span class="req-area">Território</span></div>
+        <h3>Saber de quem é o país</h3>
+        <p>Grande parte do território nacional continua sem cadastro. Sem saber quem é dono do quê, não há gestão florestal, não há emparcelamento e não há responsabilização por terreno abandonado.</p>
+        <dl class="req-spec">
+          <div><dt>Métrica</dt><dd>% do território com cadastro concluído</dd></div>
+          <div><dt>Base</dt><dd>Cobertura muito parcial fora do sul</dd></div>
+          <div class="ok"><dt>Alvo</dt><dd>100% até 2033</dd></div>
+          <div class="fail"><dt>Falha se</dt><dd>O ritmo anual de registo abrandar</dd></div>
+        </dl>
+      </article>
+
+      <article class="req" data-area="TER">
+        <div class="req-h"><span class="req-id">REQ-TER-02</span><span class="req-area">Território</span></div>
+        <h3>Floresta gerida, não apenas vigiada</h3>
+        <p>Combater fogo é tratar sintoma. O tratamento é escala de gestão: emparcelamento, gestor florestal profissional, espécie adequada ao solo e seguro que exija boas práticas.</p>
+        <dl class="req-spec">
+          <div><dt>Métrica</dt><dd>Área ardida, média móvel de 10 anos</dd></div>
+          <div><dt>Base</dt><dd>Entre as mais altas da Europa por unidade de área</dd></div>
+          <div class="ok"><dt>Alvo</dt><dd>−60% até 2040</dd></div>
+          <div class="fail"><dt>Falha se</dt><dd>A despesa em combate crescer mais do que a despesa em gestão</dd></div>
+        </dl>
+      </article>
+
+      <article class="req" data-area="TER">
+        <div class="req-h"><span class="req-id">REQ-TER-03</span><span class="req-area">Território</span></div>
+        <h3>Balanço hídrico por bacia, publicado</h3>
+        <p>Quanta água entra, quanta sai, quanto está concessionado e a quem. Sem isto, discute-se seca em abstrato e distribui-se licença em concreto.</p>
+        <dl class="req-spec">
+          <div><dt>Métrica</dt><dd>Bacias com balanço público e licenças reconciliadas</dd></div>
+          <div><dt>Base</dt><dd>Informação dispersa e desatualizada</dd></div>
+          <div class="ok"><dt>Alvo</dt><dd>Todas as bacias até 2030</dd></div>
+          <div class="fail"><dt>Falha se</dt><dd>Forem emitidas licenças acima da disponibilidade calculada</dd></div>
+        </dl>
+      </article>
+
+      <article class="req" data-area="TER">
+        <div class="req-h"><span class="req-id">REQ-TER-04</span><span class="req-area">Território</span></div>
+        <h3>Não construir onde o risco está mapeado</h3>
+        <p>Proibição de nova construção em áreas de risco de inundação, erosão costeira ou incêndio já cartografado, com plano de adaptação para o edificado existente.</p>
+        <dl class="req-spec">
+          <div><dt>Métrica</dt><dd>Novos fogos licenciados em área de risco mapeado</dd></div>
+          <div><dt>Base</dt><dd>Continua a acontecer</dd></div>
+          <div class="ok"><dt>Alvo</dt><dd>Zero a partir de 2028</dd></div>
+          <div class="fail"><dt>Falha se</dt><dd>For concedida exceção sem parecer técnico público</dd></div>
+        </dl>
+      </article>
+
+      <!-- EUROPA E DEFESA -->
+      <article class="req" data-area="EUR">
+        <div class="req-h"><span class="req-id">REQ-EUR-01</span><span class="req-area">Europa e defesa</span></div>
+        <h3>Defesa com plano de capacidades auditado</h3>
+        <p>Cumprir o compromisso de despesa com um plano que diga que capacidades se compram e para que cenários — com foco no Atlântico, no ciberespaço e no espaço.</p>
+        <dl class="req-spec">
+          <div><dt>Métrica</dt><dd>Despesa em defesa e execução do plano de capacidades</dd></div>
+          <div><dt>Base</dt><dd>Abaixo do compromisso assumido</dd></div>
+          <div class="ok"><dt>Alvo</dt><dd>Compromisso cumprido com execução auditada</dd></div>
+          <div class="fail"><dt>Falha se</dt><dd>A despesa subir sem capacidades entregues</dd></div>
+        </dl>
+      </article>
+
+      <article class="req" data-area="EUR">
+        <div class="req-h"><span class="req-id">REQ-EUR-02</span><span class="req-area">Europa e defesa</span></div>
+        <h3>Posição portuguesa escrita antes de cada Conselho</h3>
+        <p>O que Portugal vai defender, porquê e com que aliados, publicado antes. E o que resultou, publicado depois. A representação externa deixa de ser um assunto privado do Governo.</p>
+        <dl class="req-spec">
+          <div><dt>Métrica</dt><dd>% de Conselhos com posição publicada antes e depois</dd></div>
+          <div><dt>Base</dt><dd>Comunicação avulsa</dd></div>
+          <div class="ok"><dt>Alvo</dt><dd>100% a partir de 2027</dd></div>
+          <div class="fail"><dt>Falha se</dt><dd>Uma posição for conhecida apenas por fuga de informação</dd></div>
+        </dl>
+      </article>
+
+      <article class="req" data-area="EUR">
+        <div class="req-h"><span class="req-id">REQ-EUR-03</span><span class="req-area">Europa e defesa</span></div>
+        <h3>Fundos europeus avaliados, não só executados</h3>
+        <p>Executar é gastar dentro do prazo. Avaliar é saber se serviu para alguma coisa. Todo o projeto acima de um limiar leva avaliação de impacto ex-post independente.</p>
+        <dl class="req-spec">
+          <div><dt>Métrica</dt><dd>% de financiamento com avaliação ex-post publicada</dd></div>
+          <div><dt>Base</dt><dd>Residual</dd></div>
+          <div class="ok"><dt>Alvo</dt><dd>80% do valor até 2032</dd></div>
+          <div class="fail"><dt>Falha se</dt><dd>Um novo programa arrancar sem desenho de avaliação</dd></div>
+        </dl>
+      </article>
+
+      <article class="req" data-area="EUR">
+        <div class="req-h"><span class="req-id">REQ-EUR-04</span><span class="req-area">Europa e defesa</span></div>
+        <h3>Tratar o mar como infraestrutura crítica</h3>
+        <p>Portugal administra uma das maiores zonas económicas exclusivas da Europa e por ela passam cabos submarinos essenciais. Vigilância, investigação e capacidade de reparação tratadas como infraestrutura, não como folclore atlântico.</p>
+        <dl class="req-spec">
+          <div><dt>Métrica</dt><dd>Cobertura de vigilância e tempo de resposta a incidente em cabo</dd></div>
+          <div><dt>Base</dt><dd>Dependente de meios externos</dd></div>
+          <div class="ok"><dt>Alvo</dt><dd>Capacidade nacional ou ibérica de resposta até 2033</dd></div>
+          <div class="fail"><dt>Falha se</dt><dd>Um incidente relevante depender inteiramente de terceiros</dd></div>
+        </dl>
+      </article>
+
+      <p class="empty" id="empty" hidden>Nenhum requisito corresponde a este filtro.<br>Limpe a pesquisa ou escolha “Todas”.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= JT ================= -->
+<section id="jt" class="sec-pad">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-num">Estrutura jovem</div>
+      <div>
+        <h2 class="sec-t">Juventude Tecnocrata</h2>
+        <p class="sec-sub">Uma juventude partidária costuma ser uma escola de retórica. Esta é uma escola de método: quem sai daqui sabe ler um orçamento municipal, desenhar uma avaliação e admitir que a sua hipótese preferida não se confirmou.</p>
+      </div>
+    </div>
+
+    <div class="jt-grid rv">
+      <div class="jt-card">
+        <div class="jt-sigla">J<span>T</span></div>
+        <p class="lbl" style="margin-bottom:.7rem">Até aos 30 anos · adesão gratuita para estudantes</p>
+        <p style="font-size:.98rem;color:var(--graphite)">A JT não existe para encher plateias em congressos. Produz trabalho verificável: auditorias, réplicas de estudos e propostas com números, publicadas com o nome de quem as assina. Erros incluídos — cada trabalho leva uma secção de limitações.</p>
+        <div class="nuc" aria-label="Núcleos previstos">
+          <span>Coimbra</span><span>Porto</span><span>Lisboa</span><span>Minho</span><span>Aveiro</span><span>Beira Interior</span><span>Algarve</span><span>Açores</span><span>Madeira</span><span>Diáspora</span>
+        </div>
+      </div>
+
+      <ul class="prog-list">
+        <li>
+          <h4>Auditoria aberta</h4>
+          <p>Equipas de estudantes analisam o orçamento e os contratos do seu município e publicam o relatório. O relatório é entregue à câmara antes de ser publicado, com direito de resposta incluído no documento final.</p>
+        </li>
+        <li>
+          <h4>Clube de réplicas</h4>
+          <p>Escolhe-se um estudo que fundamenta uma política pública em vigor e tenta-se reproduzir o resultado com os dados disponíveis. Quando não é possível reproduzir, isso também é um resultado — e diz-se.</p>
+        </li>
+        <li>
+          <h4>Residência em política pública</h4>
+          <p>Seis meses de colocação de jovens quadros em câmaras, hospitais e escolas para resolver um problema concreto e mensurável, com relatório final público.</p>
+        </li>
+        <li>
+          <h4>Oficina de leitura de leis</h4>
+          <p>Formação prática em ler um diploma, um orçamento e um relatório do Tribunal de Contas. Competência cívica básica que praticamente ninguém ensina.</p>
+        </li>
+        <li>
+          <h4>Rede da diáspora</h4>
+          <p>Núcleo dedicado a portugueses que saíram: o que os levou, o que os faria voltar, e o que aprendem em sistemas que funcionam melhor. Inquérito anual publicado com microdados anonimizados.</p>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PARTIDO ================= -->
+<section id="partido" class="sec-pad">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-num">Governação interna</div>
+      <div>
+        <h2 class="sec-t">As regras aplicam-se primeiro a nós</h2>
+        <p class="sec-sub">Um partido que exige transparência ao Estado e a nega a si próprio não é reformista, é apenas mais um. Estas regras constam dos estatutos e a sua violação é fundamento de perda de mandato interno.</p>
+      </div>
+    </div>
+
+    <div class="rules rv">
+      <div class="rule-c">
+        <h4>Primárias abertas</h4>
+        <p>Cabeças de lista escolhidos por votação de militantes e simpatizantes inscritos, com debates gravados e publicados.</p>
+      </div>
+      <div class="rule-c">
+        <h4>Dois mandatos e sai</h4>
+        <p>Limite rígido de duas legislaturas consecutivas em cargo eletivo nacional. Também para a direção do partido.</p>
+      </div>
+      <div class="rule-c">
+        <h4>Financiamento visível</h4>
+        <p>Todos os donativos publicados com identificação acima de um limiar baixo, em painel atualizado mensalmente.</p>
+      </div>
+      <div class="rule-c">
+        <h4>Interesses declarados</h4>
+        <p>Registo público de interesses, atividades anteriores e reuniões com representantes de interesses, para eleitos e assessores.</p>
+      </div>
+      <div class="rule-c">
+        <h4>Voto justificado</h4>
+        <p>Cada voto parlamentar acompanhado de justificação escrita curta, indexada e pesquisável.</p>
+      </div>
+      <div class="rule-c">
+        <h4>Disciplina limitada</h4>
+        <p>Disciplina de voto apenas em matérias do programa aprovado em congresso. Fora disso, o eleito responde perante os eleitores.</p>
+      </div>
+      <div class="rule-c">
+        <h4>Registo de alterações</h4>
+        <p>O programa é versionado. Cada mudança fica com data, autor e motivo — incluindo as mudanças embaraçosas.</p>
+      </div>
+      <div class="rule-c">
+        <h4>Sem porta giratória imediata</h4>
+        <p>Período de nojo de três anos para setores regulados por quem exerceu funções de tutela ou regulação.</p>
+      </div>
+    </div>
+
+    <div class="selfdestruct rv">
+      <span class="lbl">Cláusula CL-09 · Caducidade do próprio partido</span>
+      <h3>Se não movermos os indicadores, dissolvemo-nos</h3>
+      <p>Doze anos após a primeira eleição para a Assembleia da República, um painel independente verifica os seis indicadores do painel inicial. Se, tendo o PT participado no governo, nenhum tiver melhorado de forma estatisticamente significativa face aos pares europeus, o partido dissolve-se e devolve o saldo do financiamento público. É a única forma honesta de propor um método: aceitar que ele possa ser refutado.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= OBJEÇÕES ================= -->
+<section id="objecoes" class="sec-pad">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-num">Contraditório</div>
+      <div>
+        <h2 class="sec-t">As objeções, sem as suavizar</h2>
+        <p class="sec-sub">Se as críticas mais fortes ao nosso projeto não estivessem nesta página, a página não valeria nada. Estão aqui pela nossa própria mão, com a melhor formulação que lhes conseguimos dar.</p>
+      </div>
+    </div>
+
+    <div class="rv">
+      <details class="q">
+        <summary>Tecnocracia não é uma forma elegante de tirar poder aos eleitores?</summary>
+        <div class="q-body">
+          <p>É a objeção certa, e a história dá-lhe razão em vários casos. Um governo de peritos que se considera acima da escolha popular acaba a governar contra ela.</p>
+          <p>A nossa resposta é que a legitimidade continua inteira nas urnas: candidatamo-nos, podemos perder, e perdemos se as pessoas discordarem. O que propomos não é que os peritos decidam, é que quem decide tenha de mostrar as contas. Publicar o raciocínio, o custo e a métrica <em>aumenta</em> o poder do eleitor — passa a ser possível verificar se fomos enganados.</p>
+          <p>A tecnocracia perigosa é a que esconde escolhas políticas dentro de linguagem técnica. Por isso a cláusula CL-04 exige que se diga sempre quem paga e quem beneficia: essa é a parte política, e não a disfarçamos.</p>
+        </div>
+      </details>
+
+      <details class="q">
+        <summary>Quem decide o que conta como evidência?</summary>
+        <div class="q-body">
+          <p>Não nós. Por isso a avaliação é feita por quem não desenhou a medida, os dados brutos são disponibilizados e o critério de sucesso é fixado <em>antes</em> do ensaio — precisamente para não podermos escolher a métrica depois de ver o resultado.</p>
+          <p>Isto não elimina o enviesamento, atenua-o. Um sistema em que qualquer investigador ou jornalista pode refazer as contas erra menos do que um sistema em que ninguém pode.</p>
+        </div>
+      </details>
+
+      <details class="q">
+        <summary>Nem tudo se mede. E os valores?</summary>
+        <div class="q-body">
+          <p>Correto, e é aqui que muitos projetos tecnocratas mentem por omissão. Quanto vale reduzir a desigualdade face a aumentar o rendimento médio? Que peso tem a paisagem contra a habitação? Isto não é uma questão técnica; é uma escolha de valores, e é legítimo discordar.</p>
+          <p>O que fazemos é separar as duas camadas em cada proposta: <strong>o que a evidência diz que acontece</strong> e <strong>que compromisso escolhemos</strong>. A primeira é discutível com dados; a segunda é discutível no voto. Confundi-las é o erro que criticamos nos outros.</p>
+        </div>
+      </details>
+
+      <details class="q">
+        <summary>Isto é de esquerda ou de direita?</summary>
+        <div class="q-body">
+          <p>Nenhuma resposta a esta pergunta é inocente, portanto: em matérias de eficiência do Estado, concorrência, licenciamento e fiscalidade das empresas, as nossas propostas serão lidas à direita. Em I&amp;D, saúde, creches, ambiente e transparência do capital, serão lidas à esquerda.</p>
+          <p>Não reivindicamos ser «o centro» nem estar «acima da política». Temos um enviesamento assumido: preferimos crescimento da produtividade e capacidade do Estado a redistribuir uma economia estagnada. Quem discorde desse ponto de partida deve votar noutro partido — e isso é o funcionamento normal da democracia, não uma falha.</p>
+        </div>
+      </details>
+
+      <details class="q">
+        <summary>Já não existem partidos a prometer transparência e simplificação?</summary>
+        <div class="q-body">
+          <p>Existem, e é justamente por isso que este programa está escrito como uma especificação com condições de falha. A promessa genérica é gratuita. A frase «falha se o acervo legislativo crescer em dois anos seguidos» custa alguma coisa a quem a escreve, porque é verificável por terceiros sem depender de nós.</p>
+          <p>Julguem-nos por esse campo. Se um dia o retirarmos da página, saberão exatamente o que isso significa.</p>
+        </div>
+      </details>
+
+      <details class="q">
+        <summary>Onde está o dinheiro para tudo isto?</summary>
+        <div class="q-body">
+          <p>Uma parte não custa: publicar dados, fixar prazos, eliminar regimes fiscais e aplicar caducidade legislativa poupam mais do que gastam. Outra parte custa muito — habitação, ferrovia, I&amp;D, saúde.</p>
+          <p>Esta versão do programa ainda não tem quadro financeiro consolidado, e não vamos fingir que tem. A versão 2.0 inclui um quadro plurianual com custo por requisito, fonte de financiamento e o que fica de fora. Um programa que promete tudo sem esse quadro está a mentir, mesmo quando é sincero.</p>
+        </div>
+      </details>
+
+      <details class="q">
+        <summary>A sigla «PT» está disponível?</summary>
+        <div class="q-body">
+          <p>Provavelmente não sem discussão. Em Portugal, a denominação, sigla e símbolo de um partido são apreciados pelo Tribunal Constitucional, que recusa siglas suscetíveis de confusão com outras existentes — e «PT» tem, além disso, uma associação comercial muito forte na memória do país.</p>
+          <p>É um problema de forma, não de substância, e resolve-se: <span class="num">PTec</span> e <span class="num">PTP</span> estão em avaliação. Registamo-lo aqui porque escondê-lo seria contrário a tudo o que esta página defende.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ADERIR ================= -->
+<section id="aderir" class="sec-pad">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-num">Participar</div>
+      <div>
+        <h2 class="sec-t">Precisamos de quem sabe fazer contas</h2>
+        <p class="sec-sub">Um partido destes precisa menos de aplausos e mais de pessoas que saibam construir uma série temporal, ler um caderno de encargos ou dimensionar uma rede. Se encontrar um erro nesta página, mande-o — é a melhor candidatura possível.</p>
+      </div>
+    </div>
+
+    <div class="join-grid rv">
+      <div>
+        <form id="joinform" novalidate>
+          <label class="field"><span class="lbl">Nome</span><input type="text" name="nome" autocomplete="name"></label>
+          <label class="field"><span class="lbl">Correio eletrónico</span><input type="email" name="email" autocomplete="email"></label>
+          <label class="field"><span class="lbl">Distrito ou região</span><input type="text" name="regiao" placeholder="ex.: Coimbra"></label>
+          <label class="field"><span class="lbl">Como quer contribuir</span>
+            <select name="papel">
+              <option>Análise de dados e avaliação</option>
+              <option>Engenharia e infraestruturas</option>
+              <option>Saúde</option>
+              <option>Educação e ciência</option>
+              <option>Direito e regulação</option>
+              <option>Economia e finanças públicas</option>
+              <option>Comunicação e design</option>
+              <option>Juventude Tecnocrata (até 30 anos)</option>
+              <option>Só quero acompanhar</option>
+            </select>
+          </label>
+          <label class="field"><span class="lbl">Um erro nesta página, ou uma proposta</span><textarea name="nota" placeholder="Indique o requisito (ex.: REQ-ENE-01) e o que está errado."></textarea></label>
+          <button class="btn solid" type="submit">Enviar candidatura</button>
+          <div id="formstate" role="status"></div>
+          <p class="formnote">Recolhemos o mínimo necessário para o contactar. Nada é partilhado com terceiros e pode pedir a eliminação a qualquer momento. Base legal: consentimento, nos termos do RGPD.</p>
+        </form>
+      </div>
+
+      <div>
+        <div class="jt-card">
+          <span class="lbl">Estado do projeto</span>
+          <h3 class="disp" style="font-size:1.35rem;margin:.6rem 0 .8rem">Ainda não é um partido</h3>
+          <p style="font-size:.98rem;color:var(--graphite);margin-bottom:1rem">Esta é a versão 1.0 de uma especificação em discussão pública. Antes de existir partido é preciso: consolidar o quadro financeiro, obter as assinaturas exigidas por lei para constituição, submeter estatutos e denominação ao Tribunal Constitucional e reunir uma direção com nomes públicos.</p>
+          <dl class="req-spec" style="border-top:1px solid var(--rule)">
+            <div><dt>Versão</dt><dd>1.0 · rascunho público</dd></div>
+            <div><dt>Requisitos</dt><dd>44 em 11 áreas</dd></div>
+            <div><dt>Em falta</dt><dd>Quadro financeiro plurianual</dd></div>
+            <div><dt>Em falta</dt><dd>Fontes por indicador</dd></div>
+            <div class="fail"><dt>Bloqueio</dt><dd>Sigla por confirmar junto do TC</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="disclaimer"><b>AVISO.</b> Esta página é uma maqueta conceptual. O «Partido Tecnocrata Português» não existe: não é um partido registado no Tribunal Constitucional, não tem órgãos, não tem militantes e não se candidata a nenhuma eleição. Os indicadores apresentados são de ordem de grandeza, destinados a ilustrar o formato, e não devem ser citados como dados oficiais — para valores verificados, consulte o INE, o Eurostat, a PORDATA ou a entidade setorial competente. Nenhum formulário desta página envia informação para lado nenhum.</p>
+
+    <div class="foot-grid">
+      <div>
+        <h5>Documento</h5>
+        <a href="#principios">Princípios</a>
+        <a href="#metodo">Método de decisão</a>
+        <a href="#programa">Programa · 44 requisitos</a>
+        <a href="#objecoes">Objeções</a>
+      </div>
+      <div>
+        <h5>Estrutura</h5>
+        <a href="#jt">Juventude Tecnocrata</a>
+        <a href="#partido">Governação interna</a>
+        <a href="#aderir">Aderir</a>
+      </div>
+      <div>
+        <h5>Verificação</h5>
+        <a href="https://www.ine.pt" target="_blank" rel="noopener">INE</a>
+        <a href="https://ec.europa.eu/eurostat" target="_blank" rel="noopener">Eurostat</a>
+        <a href="https://www.pordata.pt" target="_blank" rel="noopener">PORDATA</a>
+        <a href="https://www.tribunalconstitucional.pt" target="_blank" rel="noopener">Tribunal Constitucional</a>
+      </div>
+      <div>
+        <h5>Versão</h5>
+        <span style="color:#B9C9D2">v1.0 · rascunho</span><br>
+        <span style="color:#B9C9D2">Revisão: agosto 2026</span><br>
+        <span style="color:#B9C9D2">Próxima: quadro financeiro</span>
+      </div>
+    </div>
+
+    <div class="foot-end">
+      <span>PT · Partido Tecnocrata Português · JT · Juventude Tecnocrata</span>
+      <span>Se encontrar um erro, isso conta como contributo.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* --- reveal + gauges --- */
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(!e.isIntersecting) return;
+      e.target.classList.add("in");
+      io.unobserve(e.target);
+    });
+  },{threshold:.12,rootMargin:"0px 0px -40px 0px"});
+  document.querySelectorAll(".rv").forEach(function(el){ io.observe(el); });
+
+  function drawGauges(){
+    document.querySelectorAll(".gauge").forEach(function(g,i){
+      var v=parseFloat(g.dataset.val), t=parseFloat(g.dataset.tgt), m=parseFloat(g.dataset.max);
+      var fill=g.querySelector(".fill"), tick=g.querySelector(".tick");
+      tick.style.left=Math.min(98,(t/m)*100)+"%";
+      var w=Math.min(100,(v/m)*100)+"%";
+      if(reduce){ fill.style.transition="none"; fill.style.width=w; }
+      else { setTimeout(function(){ fill.style.width=w; }, 260+i*110); }
+    });
+  }
+  if(document.readyState!=="loading") drawGauges();
+  else document.addEventListener("DOMContentLoaded",drawGauges);
+
+  /* --- nav active state --- */
+  var links=[].slice.call(document.querySelectorAll(".nav a"));
+  var secs=links.map(function(a){ return document.querySelector(a.getAttribute("href")); }).filter(Boolean);
+  var navIo=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(!e.isIntersecting) return;
+      links.forEach(function(a){ a.classList.toggle("on", a.getAttribute("href")==="#"+e.target.id); });
+    });
+  },{rootMargin:"-45% 0px -50% 0px"});
+  secs.forEach(function(s){ navIo.observe(s); });
+
+  /* --- programme filter --- */
+  var chips=[].slice.call(document.querySelectorAll(".chip"));
+  var cards=[].slice.call(document.querySelectorAll(".req"));
+  var q=document.getElementById("q");
+  var count=document.getElementById("count");
+  var empty=document.getElementById("empty");
+  var active="all";
+
+  function apply(){
+    var term=(q.value||"").trim().toLowerCase();
+    var shown=0;
+    cards.forEach(function(c){
+      var okArea = active==="all" || c.dataset.area===active;
+      var okTerm = !term || c.textContent.toLowerCase().indexOf(term)>-1;
+      var vis = okArea && okTerm;
+      c.style.display = vis ? "" : "none";
+      if(vis) shown++;
+    });
+    count.textContent = shown+" de "+cards.length;
+    empty.hidden = shown>0;
+  }
+
+  chips.forEach(function(ch){
+    ch.addEventListener("click",function(){
+      active=ch.dataset.f;
+      chips.forEach(function(o){ o.setAttribute("aria-pressed", String(o===ch)); });
+      apply();
+    });
+  });
+  q.addEventListener("input",apply);
+  apply();
+
+  /* --- form (maqueta: não envia) --- */
+  var form=document.getElementById("joinform");
+  var state=document.getElementById("formstate");
+  form.addEventListener("submit",function(ev){
+    ev.preventDefault();
+    state.classList.add("on");
+    state.textContent="Nada foi enviado. Esta página é uma maqueta e não tem servidor associado — os campos existem para mostrar o formato da adesão.";
+  });
+})();
+</script>
+</body>
+</html>
