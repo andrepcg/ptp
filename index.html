@@ -188,6 +188,8 @@ h2.sec-t{font-family:var(--disp);font-variation-settings:"wdth" 78,"wght" 720;te
 .req-spec .ok dd{color:var(--green)}
 .req-spec .fail dt{color:var(--red)}
 .req-spec .fail dd{color:var(--red)}
+.req-spec .rev dt{color:var(--amber)}
+.req-spec .rev dd{color:var(--amber);font-size:.68rem;line-height:1.5}
 .empty{grid-column:1/-1;border:1px dashed var(--rule-strong);padding:2rem;text-align:center;
   font-family:var(--mono);font-size:.75rem;color:var(--graphite);line-height:1.7}
 
@@ -483,7 +485,7 @@ footer .disclaimer b{color:#fff;font-weight:600}
       <div class="sec-num">44 requisitos</div>
       <div>
         <h2 class="sec-t">Programa como especificação</h2>
-        <p class="sec-sub">Cada linha do programa tem identificador, métrica, linha de base, alvo com data e — o campo que nenhum partido escreve — a condição de falha. Filtre por área ou procure por palavra.</p>
+        <p class="sec-sub">Cada linha do programa tem identificador, métrica, linha de base, alvo com data e — os dois campos que nenhum partido escreve — a condição de falha e o plano de reversão: como se desfaz a medida, quanto custa desfazê-la e quem fica prejudicado se for desfeita. Uma medida que não se sabe desmontar não devia ser montada. Filtre por área ou procure por palavra.</p>
       </div>
     </div>
   </div>
@@ -520,6 +522,7 @@ footer .disclaimer b{color:#fff;font-weight:600}
           <div><dt>Base</dt><dd>Residual</dd></div>
           <div class="ok"><dt>Alvo</dt><dd>100% até 2028</dd></div>
           <div class="fail"><dt>Falha se</dt><dd>Um único diploma for votado sem ficha</dd></div>
+          <div class="rev"><dt>Reversão</dt><dd>Alteração ao Regimento, custo residual. As fichas já publicadas permanecem. Perdem imprensa e investigação o único registo do custo declarado antes do voto.</dd></div>
         </dl>
       </article>
 
@@ -532,6 +535,7 @@ footer .disclaimer b{color:#fff;font-weight:600}
           <div><dt>Base</dt><dd>2026 = 100</dd></div>
           <div class="ok"><dt>Alvo</dt><dd>−25% até 2036</dd></div>
           <div class="fail"><dt>Falha se</dt><dd>O acervo crescer em dois anos seguidos</dd></div>
+          <div class="rev"><dt>Reversão</dt><dd>Suspender a caducidade é uma norma de uma linha; repor diplomas já caducados obriga a relegislar um a um. Perde quem entretanto se adaptou ao acervo reduzido.</dd></div>
         </dl>
       </article>
 
@@ -544,6 +548,7 @@ footer .disclaimer b{color:#fff;font-weight:600}
           <div><dt>Base</dt><dd>Maioria dos serviços presenciais</dd></div>
           <div class="ok"><dt>Alvo</dt><dd>Zero até 2030</dd></div>
           <div class="fail"><dt>Falha se</dt><dd>Persistirem certidões em papel entre serviços públicos</dd></div>
+          <div class="rev"><dt>Reversão</dt><dd>Tecnicamente reversível, economicamente absurdo: desligar as ligações entre organismos custa mais do que mantê-las. Quem perde é o cidadão, que volta a transportar certidões.</dd></div>
         </dl>
       </article>
 
@@ -556,6 +561,7 @@ footer .disclaimer b{color:#fff;font-weight:600}
           <div><dt>Base</dt><dd>Substituições em regime de substituição generalizadas</dd></div>
           <div class="ok"><dt>Alvo</dt><dd>95% até 2029</dd></div>
           <div class="fail"><dt>Falha se</dt><dd>Houver nomeação sem critérios publicados</dd></div>
+          <div class="rev"><dt>Reversão</dt><dd>Revoga-se por decreto com efeito nas nomeações seguintes; quem está em funções mantém mandato. Perde-se a comparabilidade de perfis e regressa a nomeação discricionária.</dd></div>
         </dl>
       </article>
 
@@ -568,6 +574,7 @@ footer .disclaimer b{color:#fff;font-weight:600}
           <div><dt>Base</dt><dd>Meses, em formato agregado</dd></div>
           <div class="ok"><dt>Alvo</dt><dd>24 horas, ao nível do contrato, até 2028</dd></div>
           <div class="fail"><dt>Falha se</dt><dd>Existirem rubricas materiais fora do painel</dd></div>
+          <div class="rev"><dt>Reversão</dt><dd>Desligar o painel é barato e imediato — e é esse o risco. Os dados publicados devem ficar espelhados fora do controlo do Governo, para que a reversão não apague o histórico.</dd></div>
         </dl>
       </article>
 
@@ -581,6 +588,7 @@ footer .disclaimer b{color:#fff;font-weight:600}
           <div><dt>Base</dt><dd>≈ 70 (UE27 = 100)</dd></div>
           <div class="ok"><dt>Alvo</dt><dd>85 até 2035</dd></div>
           <div class="fail"><dt>Falha se</dt><dd>A distância não fechar 1 p.p. por ano em média móvel</dd></div>
+          <div class="rev"><dt>Reversão</dt><dd>Não é reversível: é um indicador, não uma medida. Reversível é a obrigação de reportar — por isso o relatório trimestral tem de estar em lei e não em despacho.</dd></div>
         </dl>
       </article>
 
@@ -593,6 +601,7 @@ footer .disclaimer b{color:#fff;font-weight:600}
           <div><dt>Base</dt><dd>Várias centenas</dd></div>
           <div class="ok"><dt>Alvo</dt><dd>−70% até 2031, a receita neutra</dd></div>
           <div class="fail"><dt>Falha se</dt><dd>A carga fiscal das PME subir em termos efetivos</dd></div>
+          <div class="rev"><dt>Reversão</dt><dd>Repor derramas e benefícios exige lei orçamental e produz um ano de incerteza fiscal. Perdem as empresas que investiram a contar com a dedução integral; investimento já iniciado tem de ser salvaguardado.</dd></div>
         </dl>
       </article>
 
@@ -605,6 +614,7 @@ footer .disclaimer b{color:#fff;font-weight:600}
           <div><dt>Base</dt><dd>Cerca de um terço</dd></div>
           <div class="ok"><dt>Alvo</dt><dd>90% até 2030</dd></div>
           <div class="fail"><dt>Falha se</dt><dd>Os escalões forem congelados em qualquer ano</dd></div>
+          <div class="rev"><dt>Reversão</dt><dd>Voltar à declaração manual é possível e politicamente impensável. A indexação dos escalões, essa, revoga-se num artigo de orçamento — é a parte frágil do requisito.</dd></div>
         </dl>
       </article>
 
@@ -617,6 +627,7 @@ footer .disclaimer b{color:#fff;font-weight:600}
           <div><dt>Base</dt><dd>Superior a um ano em muitos casos</dd></div>
           <div class="ok"><dt>Alvo</dt><dd>90 dias até 2029</dd></div>
           <div class="fail"><dt>Falha se</dt><dd>O tempo mediano subir em qualquer entidade licenciadora</dd></div>
+          <div class="rev"><dt>Reversão</dt><dd>O deferimento tácito é o ponto mais fácil de reverter e o mais perigoso de reverter a meio: os processos deferidos ao abrigo da regra têm de ficar salvaguardados, sob pena de licenças caírem retroactivamente.</dd></div>
         </dl>
       </article>
 
@@ -630,6 +641,7 @@ footer .disclaimer b{color:#fff;font-weight:600}
           <div><dt>Base</dt><dd>Superior a 24 meses</dd></div>
           <div class="ok"><dt>Alvo</dt><dd>Menos de 9 meses até 2030</dd></div>
           <div class="fail"><dt>Falha se</dt><dd>A fila de pedidos pendentes crescer num ano civil</dd></div>
+          <div class="rev"><dt>Reversão</dt><dd>O mapa de capacidade desliga-se num dia; a rede construída fica. Perde quem planeia investimento e volta a decidir sem saber onde há ligação disponível.</dd></div>
         </dl>
       </article>
 
@@ -642,6 +654,7 @@ footer .disclaimer b{color:#fff;font-weight:600}
           <div><dt>Base</dt><dd>Bombagem existente, pouca bateria em rede</dd></div>
           <div class="ok"><dt>Alvo</dt><dd>4 GW de armazenamento até 2032</dd></div>
           <div class="fail"><dt>Falha se</dt><dd>O desperdício renovável exceder 3% da produção anual</dd></div>
+          <div class="rev"><dt>Reversão</dt><dd>Fechar o mercado de flexibilidade deixa activos privados sem receita contratada. Reverter obriga a honrar contratos até ao termo ou a indemnizar — o custo da reversão cresce com o tempo.</dd></div>
         </dl>
       </article>
 
@@ -654,6 +667,7 @@ footer .disclaimer b{color:#fff;font-weight:600}
           <div><dt>Base</dt><dd>Poucos pontos percentuais com França</dd></div>
           <div class="ok"><dt>Alvo</dt><dd>15% até 2035</dd></div>
           <div class="fail"><dt>Falha se</dt><dd>Portugal deixar de apresentar posição escrita em Conselho de Energia</dd></div>
+          <div class="rev"><dt>Reversão</dt><dd>Irreversível na parte física: interligação construída não se desfaz. Reversível é a prioridade diplomática, que se abandona sem custo visível e sem que ninguém dê por isso.</dd></div>
         </dl>
       </article>
 
@@ -666,6 +680,7 @@ footer .disclaimer b{color:#fff;font-weight:600}
           <div><dt>Base</dt><dd>Debate sem avaliação técnica nacional</dd></div>
           <div class="ok"><dt>Alvo</dt><dd>Estudo publicado até 2028</dd></div>
           <div class="fail"><dt>Falha se</dt><dd>A conclusão for anunciada antes de o estudo existir</dd></div>
+          <div class="rev"><dt>Reversão</dt><dd>Um estudo publicado não se revoga; o que se pode fazer é ignorá-lo. Por isso o requisito exige debate parlamentar agendado, e não apenas publicação.</dd></div>
         </dl>
       </article>
 
@@ -678,6 +693,7 @@ footer .disclaimer b{color:#fff;font-weight:600}
           <div><dt>Base</dt><dd>Alguns milhares</dd></div>
           <div class="ok"><dt>Alvo</dt><dd>50 mil por ano até 2032</dd></div>
           <div class="fail"><dt>Falha se</dt><dd>A pobreza energética medida não descer</dd></div>
+          <div class="rev"><dt>Reversão</dt><dd>Terminar o programa é imediato e sem custo para o Estado. Perdem as famílias com obra contratada e não concluída — qualquer suspensão tem de honrar candidaturas já aprovadas.</dd></div>
         </dl>
       </article>
 
@@ -691,6 +707,7 @@ footer .disclaimer b{color:#fff;font-weight:600}
           <div><dt>Base</dt><dd>≈ 25 mil</dd></div>
           <div class="ok"><dt>Alvo</dt><dd>50 mil por ano até 2032</dd></div>
           <div class="fail"><dt>Falha se</dt><dd>O rácio preço/rendimento mediano não descer</dd></div>
+          <div class="rev"><dt>Reversão</dt><dd>Construção feita não se reverte, nem se deve. Reverte-se o esforço de licenciamento, e o efeito só aparece dois a três anos depois: reversão politicamente barata, materialmente cara.</dd></div>
         </dl>
       </article>
 
@@ -703,6 +720,7 @@ footer .disclaimer b{color:#fff;font-weight:600}
           <div><dt>Base</dt><dd>Muito acima de 10 nas áreas metropolitanas</dd></div>
           <div class="ok"><dt>Alvo</dt><dd>Abaixo de 8 até 2035</dd></div>
           <div class="fail"><dt>Falha se</dt><dd>A regra for suspensa por decisão discricionária</dd></div>
+          <div class="rev"><dt>Reversão</dt><dd>Suspender a regra automática é uma alteração de uma linha. Solo já classificado não regressa a rústico sem indemnização. Perde quem comprou a contar com a expansão anunciada.</dd></div>
         </dl>
       </article>
 
@@ -715,6 +733,7 @@ footer .disclaimer b{color:#fff;font-weight:600}
           <div><dt>Base</dt><dd>Frequentemente acima de 12 meses</dd></div>
           <div class="ok"><dt>Alvo</dt><dd>90 dias até 2030</dd></div>
           <div class="fail"><dt>Falha se</dt><dd>Algum município não publicar durante dois trimestres</dd></div>
+          <div class="rev"><dt>Reversão</dt><dd>Basta um município deixar de publicar, a custo nulo. É essa facilidade que obriga a que a obrigação seja legal e a recolha centralizada, não voluntária.</dd></div>
         </dl>
       </article>
 
@@ -727,6 +746,7 @@ footer .disclaimer b{color:#fff;font-weight:600}
           <div><dt>Base</dt><dd>Vários anos</dd></div>
           <div class="ok"><dt>Alvo</dt><dd>120 dias até 2031</dd></div>
           <div class="fail"><dt>Falha se</dt><dd>O número de fogos vagos em zona de pressão não descer</dd></div>
+          <div class="rev"><dt>Reversão</dt><dd>A garantia pública de renda tem carteira em vigor que tem de ser honrada até ao termo — reverter custa o remanescente. A parte processual revoga-se por lei, só para contratos novos.</dd></div>
         </dl>
       </article>
 
@@ -739,6 +759,7 @@ footer .disclaimer b{color:#fff;font-weight:600}
           <div><dt>Base</dt><dd>2026 = referência</dd></div>
           <div class="ok"><dt>Alvo</dt><dd>−20% em termos reais até 2033</dd></div>
           <div class="fail"><dt>Falha se</dt><dd>O custo real por m² subir sem justificação de mercado</dd></div>
+          <div class="rev"><dt>Reversão</dt><dd>Certificações emitidas mantêm-se válidas. Acabar com as compras agregadas mata o mercado de arranque e perde a fileira industrial que investiu em fábrica a contar com procura pública.</dd></div>
         </dl>
       </article>
 
@@ -752,6 +773,7 @@ footer .disclaimer b{color:#fff;font-weight:600}
           <div><dt>Base</dt><dd>Cerca de um quinto a um quarto</dd></div>
           <div class="ok"><dt>Alvo</dt><dd>Metade do valor de base até 2035</dd></div>
           <div class="fail"><dt>Falha se</dt><dd>A desigualdade entre escolas aumentar</dd></div>
+          <div class="rev"><dt>Reversão</dt><dd>Cancelar a avaliação censitária poupa dinheiro e apaga a série — a forma mais eficaz de fazer o problema desaparecer sem o resolver. Perde a coorte seguinte, que deixa de ser sinalizada a tempo.</dd></div>
         </dl>
       </article>
 
@@ -764,6 +786,7 @@ footer .disclaimer b{color:#fff;font-weight:600}
           <div><dt>Base</dt><dd>Dezenas de milhares</dd></div>
           <div class="ok"><dt>Alvo</dt><dd>Menos de 5 mil até 2030</dd></div>
           <div class="fail"><dt>Falha se</dt><dd>O número subir em dois anos letivos consecutivos</dd></div>
+          <div class="rev"><dt>Reversão</dt><dd>A compensação revoga-se no ano letivo seguinte a custo nulo. Perdem os docentes que aceitaram colocação deslocada a contar com ela; a reversão tem de respeitar o compromisso já assumido.</dd></div>
         </dl>
       </article>
 
@@ -776,6 +799,7 @@ footer .disclaimer b{color:#fff;font-weight:600}
           <div><dt>Base</dt><dd>≈ 1,7%</dd></div>
           <div class="ok"><dt>Alvo</dt><dd>3,0% até 2035</dd></div>
           <div class="fail"><dt>Falha se</dt><dd>O crescimento vier só da despesa pública</dd></div>
+          <div class="rev"><dt>Reversão</dt><dd>Contratos celebrados cumprem-se até ao termo: a reversão custa indemnização mais a saída dos investigadores, que raramente regressam. Voltar à bolsa é barato no orçamento e caro em capacidade instalada.</dd></div>
         </dl>
       </article>
 
@@ -788,6 +812,7 @@ footer .disclaimer b{color:#fff;font-weight:600}
           <div><dt>Base</dt><dd>Parcial e disperso</dd></div>
           <div class="ok"><dt>Alvo</dt><dd>100% até 2029</dd></div>
           <div class="fail"><dt>Falha se</dt><dd>Os dados forem publicados sem permitir comparação</dd></div>
+          <div class="rev"><dt>Reversão</dt><dd>Deixar de publicar é imediato. Os dados já divulgados têm de permanecer em arquivo acessível, para que a reversão não reescreva aquilo que os candidatos do ano anterior souberam.</dd></div>
         </dl>
       </article>
 
@@ -801,6 +826,7 @@ footer .disclaimer b{color:#fff;font-weight:600}
           <div><dt>Base</dt><dd>Incumprimento significativo em várias especialidades</dd></div>
           <div class="ok"><dt>Alvo</dt><dd>95% até 2032</dd></div>
           <div class="fail"><dt>Falha se</dt><dd>Alguma unidade deixar de publicar</dd></div>
+          <div class="rev"><dt>Reversão</dt><dd>A publicação semanal desliga-se por despacho. O encaminhamento automático gera direitos para utentes já em espera, que têm de ser respeitados — reverter sem salvaguarda transfere o custo para o doente.</dd></div>
         </dl>
       </article>
 
@@ -813,6 +839,7 @@ footer .disclaimer b{color:#fff;font-weight:600}
           <div><dt>Base</dt><dd>Fragmentado por sistema</dd></div>
           <div class="ok"><dt>Alvo</dt><dd>90% até 2031</dd></div>
           <div class="fail"><dt>Falha se</dt><dd>Houver acesso sem registo de auditoria</dd></div>
+          <div class="rev"><dt>Reversão</dt><dd>Voltar a fragmentar custa mais do que manter. O risco não é a revogação, é a degradação por falta de manutenção — daí a métrica ser de cobertura contínua e não de lançamento.</dd></div>
         </dl>
       </article>
 
@@ -825,6 +852,7 @@ footer .disclaimer b{color:#fff;font-weight:600}
           <div><dt>Base</dt><dd>Marginal</dd></div>
           <div class="ok"><dt>Alvo</dt><dd>30% até 2033</dd></div>
           <div class="fail"><dt>Falha se</dt><dd>Aumentar a seleção adversa de doentes complexos</dd></div>
+          <div class="rev"><dt>Reversão</dt><dd>Regressa-se ao pagamento por episódio num exercício orçamental. Perdem os hospitais que reorganizaram serviços para o novo modelo; a transição inversa deve ser anunciada com um ano de antecedência.</dd></div>
         </dl>
       </article>
 
@@ -837,6 +865,7 @@ footer .disclaimer b{color:#fff;font-weight:600}
           <div><dt>Base</dt><dd>Vários meses, com forte assimetria regional</dd></div>
           <div class="ok"><dt>Alvo</dt><dd>30 dias até 2031</dd></div>
           <div class="fail"><dt>Falha se</dt><dd>A assimetria entre regiões aumentar</dd></div>
+          <div class="rev"><dt>Reversão</dt><dd>Não renovar os contratos de psicologia esvazia a medida em meses, sem revogar nada. Perdem os utentes em acompanhamento, que ficam sem via de encaminhamento definida.</dd></div>
         </dl>
       </article>
 
@@ -850,6 +879,7 @@ footer .disclaimer b{color:#fff;font-weight:600}
           <div><dt>Base</dt><dd>≈ 30 meses</dd></div>
           <div class="ok"><dt>Alvo</dt><dd>12 meses até 2034</dd></div>
           <div class="fail"><dt>Falha se</dt><dd>A mediana subir em qualquer comarca por dois anos</dd></div>
+          <div class="rev"><dt>Reversão</dt><dd>A afetação de recursos reverte-se em orçamento; processos pendentes não voltam atrás. O risco real é reverter os meios mantendo a meta, com o custo a cair sobre magistrados e funcionários.</dd></div>
         </dl>
       </article>
 
@@ -862,6 +892,7 @@ footer .disclaimer b{color:#fff;font-weight:600}
           <div><dt>Base</dt><dd>Estatística agregada e tardia</dd></div>
           <div class="ok"><dt>Alvo</dt><dd>Cobertura total, atraso máximo de 30 dias, até 2029</dd></div>
           <div class="fail"><dt>Falha se</dt><dd>Os dados forem publicados sem permitir série temporal</dd></div>
+          <div class="rev"><dt>Reversão</dt><dd>Reversão trivial — e por isso o painel deve ser espelhado por terceiros. Sem série temporal preservada, desligar o painel apaga a prova daquilo que estava a acontecer.</dd></div>
         </dl>
       </article>
 
@@ -874,6 +905,7 @@ footer .disclaimer b{color:#fff;font-weight:600}
           <div><dt>Base</dt><dd>Anos, frequentemente até à prescrição</dd></div>
           <div class="ok"><dt>Alvo</dt><dd>Reduzir para metade até 2034</dd></div>
           <div class="fail"><dt>Falha se</dt><dd>A taxa de prescrição não descer</dd></div>
+          <div class="rev"><dt>Reversão</dt><dd>Desfazer as equipas mistas dispersa competência que demorou anos a formar: é a reversão mais cara e menos visível do programa. Os prazos revogam-se por lei, com efeito apenas em inquéritos novos.</dd></div>
         </dl>
       </article>
 
@@ -886,6 +918,7 @@ footer .disclaimer b{color:#fff;font-weight:600}
           <div><dt>Base</dt><dd>Medição a realizar em 2027</dd></div>
           <div class="ok"><dt>Alvo</dt><dd>−30% até 2034, sem perda de garantias</dd></div>
           <div class="fail"><dt>Falha se</dt><dd>A taxa de revogação em recurso aumentar</dd></div>
+          <div class="rev"><dt>Reversão</dt><dd>Repor formalidades é uma alteração de código, com custo legislativo baixo. Se a reversão for necessária — taxa de revogação em recurso a subir —, é o resultado correto e assume-se como tal.</dd></div>
         </dl>
       </article>
 
@@ -899,6 +932,7 @@ footer .disclaimer b{color:#fff;font-weight:600}
           <div><dt>Base</dt><dd>Linha de base aprovada em 2027</dd></div>
           <div class="ok"><dt>Alvo</dt><dd>Desvio inferior a 15%</dd></div>
           <div class="fail"><dt>Falha se</dt><dd>Um trimestre passar sem relatório publicado</dd></div>
+          <div class="rev"><dt>Reversão</dt><dd>Obra iniciada não se reverte sem perda quase total do investido. O que se reverte facilmente é o relatório trimestral: sem relatório, o desvio deixa de existir publicamente e a obra continua.</dd></div>
         </dl>
       </article>
 
@@ -911,6 +945,7 @@ footer .disclaimer b{color:#fff;font-weight:600}
           <div><dt>Base</dt><dd>Baixa face à média europeia</dd></div>
           <div class="ok"><dt>Alvo</dt><dd>Duplicar até 2035</dd></div>
           <div class="fail"><dt>Falha se</dt><dd>Persistir rutura de bitola em corredor prioritário</dd></div>
+          <div class="rev"><dt>Reversão</dt><dd>Infraestrutura executada é irreversível. Reversível é parar a meio, que é a pior das opções — um corredor incompleto tem valor próximo de zero. Exige compromisso plurianual em lei.</dd></div>
         </dl>
       </article>
 
@@ -923,6 +958,7 @@ footer .disclaimer b{color:#fff;font-weight:600}
           <div><dt>Base</dt><dd>Recorrente</dd></div>
           <div class="ok"><dt>Alvo</dt><dd>Zero</dd></div>
           <div class="fail"><dt>Falha se</dt><dd>Houver uma única reversão sem fundamento técnico publicado</dd></div>
+          <div class="rev"><dt>Reversão</dt><dd>Único requisito cuja reversão é o próprio problema que resolve: revogar a regra devolve o país à indecisão permanente. O custo da reversão mede-se em décadas, não em euros.</dd></div>
         </dl>
       </article>
 
@@ -935,6 +971,7 @@ footer .disclaimer b{color:#fff;font-weight:600}
           <div><dt>Base</dt><dd>Não sistematicamente publicado</dd></div>
           <div class="ok"><dt>Alvo</dt><dd>Publicação universal a partir de 2028</dd></div>
           <div class="fail"><dt>Falha se</dt><dd>Uma empreitada acima de limiar não publicar comparação</dd></div>
+          <div class="rev"><dt>Reversão</dt><dd>Deixar de publicar é gratuito, e perde exatamente quem incomoda: quem compara. A publicação deve ser condição de visto do Tribunal de Contas, não boa vontade do dono da obra.</dd></div>
         </dl>
       </article>
 
@@ -948,6 +985,7 @@ footer .disclaimer b{color:#fff;font-weight:600}
           <div><dt>Base</dt><dd>Negativo em coortes qualificadas</dd></div>
           <div class="ok"><dt>Alvo</dt><dd>Positivo e sustentado a partir de 2032</dd></div>
           <div class="fail"><dt>Falha se</dt><dd>A emigração de recém-licenciados não abrandar</dd></div>
+          <div class="rev"><dt>Reversão</dt><dd>Não tem estrutura própria a reverter — é o efeito agregado das outras medidas. Se o saldo não virar, o requisito falha sem que haja nada para revogar: o mais honesto de auditar e o mais difícil de atribuir.</dd></div>
         </dl>
       </article>
 
@@ -960,6 +998,7 @@ footer .disclaimer b{color:#fff;font-weight:600}
           <div><dt>Base</dt><dd>Pendências em larga escala</dd></div>
           <div class="ok"><dt>Alvo</dt><dd>90 dias até 2030, com pendência residual</dd></div>
           <div class="fail"><dt>Falha se</dt><dd>A pendência voltar a acumular acima de um limiar definido</dd></div>
+          <div class="rev"><dt>Reversão</dt><dd>A revisão anual dos limiares é a reversão, e está desenhada no próprio mecanismo. O que não se reverte é a decisão já tomada sobre cada pessoa: estatutos concedidos não se reabrem.</dd></div>
         </dl>
       </article>
 
@@ -972,6 +1011,7 @@ footer .disclaimer b{color:#fff;font-weight:600}
           <div><dt>Base</dt><dd>Cobertura desigual, insuficiente nas áreas de maior procura</dd></div>
           <div class="ok"><dt>Alvo</dt><dd>95% até 2032</dd></div>
           <div class="fail"><dt>Falha se</dt><dd>Existir concelho abaixo de 80%</dd></div>
+          <div class="rev"><dt>Reversão</dt><dd>Equipamento construído fica. Reverter a gratuitidade poupa no imediato e perde as famílias que organizaram trabalho e residência a contar com a vaga — só pode valer para coortes futuras.</dd></div>
         </dl>
       </article>
 
@@ -984,6 +1024,7 @@ footer .disclaimer b{color:#fff;font-weight:600}
           <div><dt>Base</dt><dd>Deficitário nas projeções de longo prazo</dd></div>
           <div class="ok"><dt>Alvo</dt><dd>Equilíbrio projetado sem corte discricionário</dd></div>
           <div class="fail"><dt>Falha se</dt><dd>Um ano passar sem publicação do relatório</dd></div>
+          <div class="rev"><dt>Reversão</dt><dd>Suspender o ajustamento automático é um artigo de orçamento, e é o que historicamente acontece. Cada ano de suspensão agrava o corte futuro: o custo da reversão é diferido para quem se reforma depois.</dd></div>
         </dl>
       </article>
 
@@ -997,6 +1038,7 @@ footer .disclaimer b{color:#fff;font-weight:600}
           <div><dt>Base</dt><dd>Cobertura muito parcial fora do sul</dd></div>
           <div class="ok"><dt>Alvo</dt><dd>100% até 2033</dd></div>
           <div class="fail"><dt>Falha se</dt><dd>O ritmo anual de registo abrandar</dd></div>
+          <div class="rev"><dt>Reversão</dt><dd>Registo predial feito não se perde. Parar a meio deixa metade do território cadastrado e a outra metade não — pior, para gestão florestal e emparcelamento, do que qualquer dos extremos.</dd></div>
         </dl>
       </article>
 
@@ -1009,6 +1051,7 @@ footer .disclaimer b{color:#fff;font-weight:600}
           <div><dt>Base</dt><dd>Entre as mais altas da Europa por unidade de área</dd></div>
           <div class="ok"><dt>Alvo</dt><dd>−60% até 2040</dd></div>
           <div class="fail"><dt>Falha se</dt><dd>A despesa em combate crescer mais do que a despesa em gestão</dd></div>
+          <div class="rev"><dt>Reversão</dt><dd>Emparcelamento e contratos de gestão têm prazos longos: reverter é não renovar, com efeito visível só ao fim de anos. Perde-se em silêncio e descobre-se no verão seguinte.</dd></div>
         </dl>
       </article>
 
@@ -1021,6 +1064,7 @@ footer .disclaimer b{color:#fff;font-weight:600}
           <div><dt>Base</dt><dd>Informação dispersa e desatualizada</dd></div>
           <div class="ok"><dt>Alvo</dt><dd>Todas as bacias até 2030</dd></div>
           <div class="fail"><dt>Falha se</dt><dd>Forem emitidas licenças acima da disponibilidade calculada</dd></div>
+          <div class="rev"><dt>Reversão</dt><dd>O balanço deixa de se publicar por decisão administrativa; licenças reconciliadas mantêm-se. Perde quem depende do recurso a jusante e volta a competir sem saber quanto há.</dd></div>
         </dl>
       </article>
 
@@ -1033,6 +1077,7 @@ footer .disclaimer b{color:#fff;font-weight:600}
           <div><dt>Base</dt><dd>Continua a acontecer</dd></div>
           <div class="ok"><dt>Alvo</dt><dd>Zero a partir de 2028</dd></div>
           <div class="fail"><dt>Falha se</dt><dd>For concedida exceção sem parecer técnico público</dd></div>
+          <div class="rev"><dt>Reversão</dt><dd>Levantar a proibição é uma alteração de plano. O que não se reverte é a construção entretanto licenciada, exposta durante toda a sua vida útil — a reversão cria passivo de proteção civil por décadas.</dd></div>
         </dl>
       </article>
 
@@ -1046,6 +1091,7 @@ footer .disclaimer b{color:#fff;font-weight:600}
           <div><dt>Base</dt><dd>Abaixo do compromisso assumido</dd></div>
           <div class="ok"><dt>Alvo</dt><dd>Compromisso cumprido com execução auditada</dd></div>
           <div class="fail"><dt>Falha se</dt><dd>A despesa subir sem capacidades entregues</dd></div>
+          <div class="rev"><dt>Reversão</dt><dd>O plano de capacidades revê-se por natureza; a auditoria é que se desliga sem custo. Reverter compromissos de aquisição implica penalizações contratuais e perda de posição em programas europeus conjuntos.</dd></div>
         </dl>
       </article>
 
@@ -1058,6 +1104,7 @@ footer .disclaimer b{color:#fff;font-weight:600}
           <div><dt>Base</dt><dd>Comunicação avulsa</dd></div>
           <div class="ok"><dt>Alvo</dt><dd>100% a partir de 2027</dd></div>
           <div class="fail"><dt>Falha se</dt><dd>Uma posição for conhecida apenas por fuga de informação</dd></div>
+          <div class="rev"><dt>Reversão</dt><dd>Reversão imediata e sem custo aparente: basta deixar de publicar. É a medida mais barata de reverter em todo o programa, e a que mais depende de estar em lei e não em prática de gabinete.</dd></div>
         </dl>
       </article>
 
@@ -1070,6 +1117,7 @@ footer .disclaimer b{color:#fff;font-weight:600}
           <div><dt>Base</dt><dd>Residual</dd></div>
           <div class="ok"><dt>Alvo</dt><dd>80% do valor até 2032</dd></div>
           <div class="fail"><dt>Falha se</dt><dd>Um novo programa arrancar sem desenho de avaliação</dd></div>
+          <div class="rev"><dt>Reversão</dt><dd>Cancelar avaliações liberta verba no imediato e destrói a única base para desenhar o quadro seguinte. A reversão paga-se no ciclo de financiamento a seguir, quando já ninguém a associa à decisão.</dd></div>
         </dl>
       </article>
 
@@ -1082,6 +1130,7 @@ footer .disclaimer b{color:#fff;font-weight:600}
           <div><dt>Base</dt><dd>Dependente de meios externos</dd></div>
           <div class="ok"><dt>Alvo</dt><dd>Capacidade nacional ou ibérica de resposta até 2033</dd></div>
           <div class="fail"><dt>Falha se</dt><dd>Um incidente relevante depender inteiramente de terceiros</dd></div>
+          <div class="rev"><dt>Reversão</dt><dd>Meios adquiridos mantêm-se; a capacidade de resposta perde-se por falta de operação e treino, não por revogação. Degrada-se em silêncio e só se descobre no incidente seguinte.</dd></div>
         </dl>
       </article>
 
@@ -1249,6 +1298,42 @@ footer .disclaimer b{color:#fff;font-weight:600}
         <div class="q-body">
           <p>Uma parte não custa: publicar dados, fixar prazos, eliminar regimes fiscais e aplicar caducidade legislativa poupam mais do que gastam. Outra parte custa muito — habitação, ferrovia, I&amp;D, saúde.</p>
           <p>Esta versão do programa ainda não tem quadro financeiro consolidado, e não vamos fingir que tem. A versão 2.0 inclui um quadro plurianual com custo por requisito, fonte de financiamento e o que fica de fora. Um programa que promete tudo sem esse quadro está a mentir, mesmo quando é sincero.</p>
+        </div>
+      </details>
+
+      <details class="q">
+        <summary>Num governo minoritário ou de coligação, o que acontece à especificação?</summary>
+        <div class="q-body">
+          <p>É a objeção mais prática de todas e a que temos menos vontade de responder. Portugal raramente elege maiorias. Um partido pequeno com um programa escrito ao milímetro passaria a vida a negociar requisitos que apresentou como não negociáveis.</p>
+          <p>Não podemos responder «não cedemos», porque seria falso à primeira semana. Nem «adaptamo-nos ao possível», porque isso é o que todos dizem e desfaz a razão de existir deste partido. A resposta é processual: <strong>cada requisito trocado numa negociação é publicado como troca</strong> — o que cedemos, a quem, em troca de quê, e qual o efeito estimado na métrica original. Um acordo de governo passa a ser, para nós, um documento de alterações à especificação, com versão, data e assinatura.</p>
+          <p>O custo é assimétrico e conhecemo-lo: as nossas cedências ficam por escrito, as dos outros ficam por dizer. Seremos acusados de incoerência com documentos que fomos nós a produzir. Aceitamos a troca — é preferível a ter de decidir, a meio de uma negociação, o que é que se conta ao eleitorado.</p>
+        </div>
+      </details>
+
+      <details class="q">
+        <summary>O risco tecnocrático não são os peritos eleitos — são as consultoras. Como evitam isso?</summary>
+        <div class="q-body">
+          <p>Esta é a crítica que mais nos preocupa, porque não é hipotética. O Estado português já externaliza uma fatia substancial da sua capacidade de análise a empresas que, no ano seguinte, vendem serviços a quem foi avaliado. Um programa como o nosso, mal executado, é sobretudo uma máquina de gerar contratos de avaliação — e uma tecnocracia alugada é pior do que nenhuma, porque tem a aparência de rigor e o incentivo do fornecedor.</p>
+          <p>Três regras, e são verificáveis: nenhuma avaliação pode ser feita por quem participou no desenho da medida; nenhuma avaliação pode ser feita por entidade que preste serviços remunerados ao Estado na área avaliada, nos três anos anteriores ou seguintes; e todos os contratos de avaliação são publicados com valor, adjudicatário e beneficiário efetivo.</p>
+          <p>Falta a parte que custa dinheiro e que não dá manchete: reconstruir capacidade de análise <em>dentro</em> da administração — nos serviços de estudos, nos ministérios, no Parlamento — é, a dez anos, mais barato do que a alugar. Se um dia estivermos no governo e a lista de avaliações independentes for uma lista de quatro empresas, esta objeção terá ganho e devemos dizê-lo.</p>
+        </div>
+      </details>
+
+      <details class="q">
+        <summary>E se a evidência apontar para algo moralmente inaceitável?</summary>
+        <div class="q-body">
+          <p>Acontece, e não é raro. Há medidas que funcionam e que não se devem tomar. Vigilância, seleção, exclusão e coerção têm frequentemente boas métricas de eficácia — é precisamente por isso que são tentadoras. Um partido que trate a eficácia como argumento suficiente não é tecnocrata, é apenas perigoso, e a história tem exemplos que dispensam explicação.</p>
+          <p>A nossa regra é de sentido único: <strong>a evidência tem poder de veto, não poder de decisão.</strong> Serve para eliminar propostas que não funcionam, e aí é decisiva e não se discute. Não serve para obrigar a adotar uma proposta que funciona mas que viola direitos fundamentais, dignidade da pessoa ou os limites fixados pela Constituição. Esse limite é anterior ao cálculo e não entra na otimização.</p>
+          <p>A consequência prática é desconfortável e assumimo-la: haverá medidas eficazes que recusamos, e teremos de dizer em público «isto resultaria e não o vamos fazer». É uma frase muito mais difícil de pronunciar do que parece, sobretudo para quem fez do resultado o seu critério.</p>
+        </div>
+      </details>
+
+      <details class="q">
+        <summary>Se uma auditoria interna contradisser a direção do partido, quem ganha?</summary>
+        <div class="q-body">
+          <p>Se a resposta for «a direção», tudo o resto nesta página é decoração.</p>
+          <p>O procedimento consta dos estatutos. Qualquer militante ou núcleo da JT pode submeter uma análise que contrarie uma posição oficial. A direção não pode bloquear a publicação — pode juntar a sua resposta ao mesmo documento, que é publicado com as duas partes lado a lado. Se a divergência for sobre facto, vai a arbitragem de três avaliadores externos sorteados de uma lista pública, e a conclusão é publicada seja ela qual for. Se a divergência for sobre valores, é identificada como tal — não se resolve com dados — e decide-se em congresso, por voto.</p>
+          <p>A parte que nos prejudica: isto garante que as nossas divergências internas são públicas e usadas contra nós, enquanto os outros partidos resolvem as suas em jantares. É o preço de um método que só vale alguma coisa se se aplicar primeiro a quem o propõe. Um partido que mostra apenas consenso ou está a esconder o processo ou não tem processo nenhum.</p>
         </div>
       </details>
 
