@@ -480,7 +480,7 @@ footer .disclaimer b{color:#fff;font-weight:600}
 <section id="programa" class="sec-pad">
   <div class="wrap">
     <div class="sec-head rv">
-      <div class="sec-num">44 requisitos</div>
+      <div class="sec-num">62 requisitos</div>
       <div>
         <h2 class="sec-t">Programa como especificação</h2>
         <p class="sec-sub">Cada linha do programa tem identificador, métrica, linha de base, alvo com data e — o campo que nenhum partido escreve — a condição de falha. Filtre por área ou procure por palavra.</p>
@@ -492,18 +492,21 @@ footer .disclaimer b{color:#fff;font-weight:600}
     <div class="wrap filters-in">
       <button class="chip" data-f="all" aria-pressed="true">Todas</button>
       <button class="chip" data-f="EST" aria-pressed="false">Estado</button>
+      <button class="chip" data-f="LOC" aria-pressed="false">Administração local</button>
       <button class="chip" data-f="ECO" aria-pressed="false">Economia</button>
+      <button class="chip" data-f="CON" aria-pressed="false">Concorrência</button>
       <button class="chip" data-f="ENE" aria-pressed="false">Energia</button>
       <button class="chip" data-f="HAB" aria-pressed="false">Habitação</button>
       <button class="chip" data-f="EDU" aria-pressed="false">Educação</button>
       <button class="chip" data-f="SAU" aria-pressed="false">Saúde</button>
       <button class="chip" data-f="JUS" aria-pressed="false">Justiça</button>
       <button class="chip" data-f="MOB" aria-pressed="false">Mobilidade</button>
+      <button class="chip" data-f="TUR" aria-pressed="false">Turismo</button>
       <button class="chip" data-f="DEM" aria-pressed="false">Demografia</button>
       <button class="chip" data-f="TER" aria-pressed="false">Território</button>
       <button class="chip" data-f="EUR" aria-pressed="false">Europa e defesa</button>
       <input class="search" id="q" type="search" placeholder="procurar requisito…" aria-label="Procurar requisito">
-      <span class="count" id="count">44 de 44</span>
+      <span class="count" id="count">62 de 62</span>
     </div>
   </div>
 
@@ -571,6 +574,67 @@ footer .disclaimer b{color:#fff;font-weight:600}
         </dl>
       </article>
 
+      <article class="req" data-area="EST">
+        <div class="req-h"><span class="req-id">REQ-EST-06</span><span class="req-area">Estado</span></div>
+        <h3>Algoritmo que decide sobre pessoas é público</h3>
+        <p>Quando o Estado usa um sistema automático para atribuir um apoio, ordenar uma lista de espera, escolher quem é inspecionado ou classificar um risco, essa decisão é tão pública quanto um despacho — e tem de poder ser contestada. Registo de todos os sistemas em uso, com finalidade, dados que os alimentam, taxa de erro conhecida e via de revisão humana identificada.</p>
+        <dl class="req-spec">
+          <div><dt>Métrica</dt><dd>% de sistemas automáticos de decisão inscritos no registo público</dd></div>
+          <div><dt>Base</dt><dd>Sem inventário conhecido</dd></div>
+          <div class="ok"><dt>Alvo</dt><dd>100% até 2029, com auditoria anual de enviesamento</dd></div>
+          <div class="fail"><dt>Falha se</dt><dd>Uma decisão automática for tomada sem via de revisão humana</dd></div>
+        </dl>
+      </article>
+
+      <!-- ADMINISTRAÇÃO LOCAL -->
+      <article class="req" data-area="LOC">
+        <div class="req-h"><span class="req-id">REQ-LOC-01</span><span class="req-area">Administração local</span></div>
+        <h3>Competência transferida traz o dinheiro atrás</h3>
+        <p>Descentralizar sem financiamento não é descentralizar; é mudar o problema de sítio e ficar com a culpa do lado de lá. Cada competência transferida leva o custo apurado por comissão paritária, e volta para trás se o financiamento não acompanhar.</p>
+        <dl class="req-spec">
+          <div><dt>Métrica</dt><dd>Desvio entre custo apurado e verba transferida, por competência e município</dd></div>
+          <div><dt>Base</dt><dd>Divergência reconhecida em várias áreas já transferidas</dd></div>
+          <div class="ok"><dt>Alvo</dt><dd>Desvio inferior a 5% em todas as competências até 2030</dd></div>
+          <div class="fail"><dt>Falha se</dt><dd>Uma competência nova for transferida sem custo apurado e publicado</dd></div>
+        </dl>
+      </article>
+
+      <article class="req" data-area="LOC">
+        <div class="req-h"><span class="req-id">REQ-LOC-02</span><span class="req-area">Administração local</span></div>
+        <h3>O mesmo serviço, o mesmo custo, em toda a parte</h3>
+        <p>Recolher lixo, tratar água e licenciar uma obra custam valores muito diferentes de município para município, e quase ninguém sabe quanto custam no seu. Contabilidade analítica comparável, publicada por unidade de serviço — e a comparação faz o resto do trabalho sozinha.</p>
+        <dl class="req-spec">
+          <div><dt>Métrica</dt><dd>Custo por unidade de serviço, comparável entre municípios</dd></div>
+          <div><dt>Base</dt><dd>Contabilidade analítica incipiente e não comparável</dd></div>
+          <div class="ok"><dt>Alvo</dt><dd>Cobertura de todos os serviços essenciais até 2030</dd></div>
+          <div class="fail"><dt>Falha se</dt><dd>Um município não publicar durante dois exercícios</dd></div>
+        </dl>
+      </article>
+
+      <article class="req" data-area="LOC">
+        <div class="req-h"><span class="req-id">REQ-LOC-03</span><span class="req-area">Administração local</span></div>
+        <h3>Escala partilhada para quem não a tem</h3>
+        <p>Um município de três mil habitantes não consegue ter, nem deve ter, um jurista de urbanismo, um engenheiro de estruturas e um analista de dados só para si. Sem serviços partilhados, a alternativa real não é autonomia — é dependência permanente de consultores externos.</p>
+        <dl class="req-spec">
+          <div><dt>Métrica</dt><dd>% de municípios abaixo do limiar populacional com serviços técnicos partilhados</dd></div>
+          <div><dt>Base</dt><dd>Partilha voluntária e residual</dd></div>
+          <div class="ok"><dt>Alvo</dt><dd>80% até 2032</dd></div>
+          <div class="fail"><dt>Falha se</dt><dd>A despesa em consultoria externa crescer nos municípios aderentes</dd></div>
+        </dl>
+      </article>
+
+      <article class="req" data-area="LOC">
+        <div class="req-h"><span class="req-id">REQ-LOC-04</span><span class="req-area">Administração local</span></div>
+        <h3>Empresas municipais dentro do perímetro</h3>
+        <p>O setor empresarial local é a zona do Estado com menos escrutínio por euro gasto. Consolidação obrigatória nas contas do município, auditoria externa e exatamente os mesmos deveres de publicação que se exigem à administração direta.</p>
+        <dl class="req-spec">
+          <div><dt>Métrica</dt><dd>% de entidades participadas consolidadas e auditadas</dd></div>
+          <div><dt>Base</dt><dd>Consolidação parcial, informação dispersa</dd></div>
+          <div class="ok"><dt>Alvo</dt><dd>100% até 2029</dd></div>
+          <div class="fail"><dt>Falha se</dt><dd>Existir entidade participada fora do perímetro consolidado</dd></div>
+        </dl>
+      </article>
+
       <!-- ECONOMIA -->
       <article class="req" data-area="ECO">
         <div class="req-h"><span class="req-id">REQ-ECO-01</span><span class="req-area">Economia</span></div>
@@ -617,6 +681,55 @@ footer .disclaimer b{color:#fff;font-weight:600}
           <div><dt>Base</dt><dd>Superior a um ano em muitos casos</dd></div>
           <div class="ok"><dt>Alvo</dt><dd>90 dias até 2029</dd></div>
           <div class="fail"><dt>Falha se</dt><dd>O tempo mediano subir em qualquer entidade licenciadora</dd></div>
+        </dl>
+      </article>
+
+      <!-- CONCORRÊNCIA -->
+      <article class="req" data-area="CON">
+        <div class="req-h"><span class="req-id">REQ-CON-01</span><span class="req-area">Concorrência</span></div>
+        <h3>Separar quem regula de quem representa</h3>
+        <p>Dezenas de profissões exigem inscrição obrigatória numa ordem que acumula, na mesma entidade, a regulação do acesso e a defesa dos interesses de quem já está lá dentro. Quem decide quantos entram é quem perde com a entrada. Isto não é hostilidade a nenhuma profissão: é um conflito de interesses que não seria tolerado em nenhuma outra parte do Estado.</p>
+        <dl class="req-spec">
+          <div><dt>Métrica</dt><dd>Restrições ao acesso por profissão e prazo de reconhecimento de qualificação estrangeira</dd></div>
+          <div><dt>Base</dt><dd>Restrições acima da mediana da OCDE em vários setores</dd></div>
+          <div class="ok"><dt>Alvo</dt><dd>Todas as restrições revistas até 2031, mantendo as justificadas por segurança</dd></div>
+          <div class="fail"><dt>Falha se</dt><dd>Uma restrição for mantida sem parecer público que a fundamente</dd></div>
+        </dl>
+      </article>
+
+      <article class="req" data-area="CON">
+        <div class="req-h"><span class="req-id">REQ-CON-02</span><span class="req-area">Concorrência</span></div>
+        <h3>Teste de concorrência antes de a regra entrar em vigor</h3>
+        <p>Qualquer diploma que fixe requisitos de entrada, tarifas ou limites de capacidade responde primeiro a uma pergunta: isto reduz o número de operadores capazes de concorrer, e em troca de quê? Existe uma lista de verificação da OCDE para isto há duas décadas e continua a ser aplicada por exceção.</p>
+        <dl class="req-spec">
+          <div><dt>Métrica</dt><dd>% de diplomas com impacto setorial submetidos a avaliação concorrencial prévia</dd></div>
+          <div><dt>Base</dt><dd>Aplicação pontual</dd></div>
+          <div class="ok"><dt>Alvo</dt><dd>100% dos diplomas acima do limiar até 2029</dd></div>
+          <div class="fail"><dt>Falha se</dt><dd>Um diploma restritivo entrar em vigor sem avaliação publicada</dd></div>
+        </dl>
+      </article>
+
+      <article class="req" data-area="CON">
+        <div class="req-h"><span class="req-id">REQ-CON-03</span><span class="req-area">Concorrência</span></div>
+        <h3>Sanção que chega tarde não é sanção</h3>
+        <p>Uma decisão que só transita em julgado doze anos depois dos factos não dissuade ninguém — passa a ser um custo previsível de fazer negócio, e quem tem advogados melhores paga-o com desconto. O problema aqui não é a lei substantiva; é o relógio.</p>
+        <dl class="req-spec">
+          <div><dt>Métrica</dt><dd>Duração mediana entre abertura de processo e decisão definitiva</dd></div>
+          <div><dt>Base</dt><dd>Anos, com prescrições em casos relevantes</dd></div>
+          <div class="ok"><dt>Alvo</dt><dd>Reduzir para metade até 2033</dd></div>
+          <div class="fail"><dt>Falha se</dt><dd>Um processo prescrever por decurso de prazo imputável ao Estado</dd></div>
+        </dl>
+      </article>
+
+      <article class="req" data-area="CON">
+        <div class="req-h"><span class="req-id">REQ-CON-04</span><span class="req-area">Concorrência</span></div>
+        <h3>Um concurso com um concorrente não é um concurso</h3>
+        <p>Mede-se o peso do ajuste direto, mede-se o número mediano de propostas por procedimento, e publica-se por entidade adjudicante — porque a concentração é sempre local e a média nacional esconde-a.</p>
+        <dl class="req-spec">
+          <div><dt>Métrica</dt><dd>% do valor adjudicado por ajuste direto e número mediano de propostas por concurso</dd></div>
+          <div><dt>Base</dt><dd>Peso elevado do ajuste direto no valor total</dd></div>
+          <div class="ok"><dt>Alvo</dt><dd>Ajuste direto abaixo de 10% do valor até 2031</dd></div>
+          <div class="fail"><dt>Falha se</dt><dd>Uma entidade ultrapassar o limiar dois anos seguidos sem justificação publicada</dd></div>
         </dl>
       </article>
 
@@ -739,6 +852,18 @@ footer .disclaimer b{color:#fff;font-weight:600}
           <div><dt>Base</dt><dd>2026 = referência</dd></div>
           <div class="ok"><dt>Alvo</dt><dd>−20% em termos reais até 2033</dd></div>
           <div class="fail"><dt>Falha se</dt><dd>O custo real por m² subir sem justificação de mercado</dd></div>
+        </dl>
+      </article>
+
+      <article class="req" data-area="HAB">
+        <div class="req-h"><span class="req-id">REQ-HAB-06</span><span class="req-area">Habitação</span></div>
+        <h3>Tributar a posse, não a mudança de casa</h3>
+        <p>O IMT é um imposto sobre mudar de casa: penaliza quem muda de emprego, quem precisa de mais espaço e quem já precisa de menos. O IMI assenta em valores patrimoniais desatualizados que fazem vizinhos com casas iguais pagar valores diferentes. Substituição gradual de um pelo outro, sobre valor atualizado, a receita constante e com salvaguarda para rendimentos baixos.</p>
+        <dl class="req-spec">
+          <div><dt>Métrica</dt><dd>Peso do IMT na tributação do património e desvio entre VPT e valor de mercado</dd></div>
+          <div><dt>Base</dt><dd>IMT com peso relevante; VPT desatualizado e desigual entre imóveis equivalentes</dd></div>
+          <div class="ok"><dt>Alvo</dt><dd>IMT residual até 2034, a receita neutra</dd></div>
+          <div class="fail"><dt>Falha se</dt><dd>A carga sobre habitação própria de rendimentos baixos aumentar</dd></div>
         </dl>
       </article>
 
@@ -938,6 +1063,43 @@ footer .disclaimer b{color:#fff;font-weight:600}
         </dl>
       </article>
 
+      <!-- TURISMO -->
+      <article class="req" data-area="TUR">
+        <div class="req-h"><span class="req-id">REQ-TUR-01</span><span class="req-area">Turismo</span></div>
+        <h3>Medir o valor, não as dormidas</h3>
+        <p>Bater recordes de dormidas diz sobre a saúde do setor tanto quanto o número de refeições servidas diz sobre a rentabilidade de um restaurante. O indicador é o valor acrescentado por visitante e a qualificação do emprego que gera — o volume é apenas o custo de o obter.</p>
+        <dl class="req-spec">
+          <div><dt>Métrica</dt><dd>VAB do turismo por visitante e peso do emprego qualificado no setor</dd></div>
+          <div><dt>Base</dt><dd>Volume a crescer acima do valor</dd></div>
+          <div class="ok"><dt>Alvo</dt><dd>Valor por visitante a crescer acima do volume, de forma sustentada até 2032</dd></div>
+          <div class="fail"><dt>Falha se</dt><dd>O emprego no setor crescer com salário médio real a descer</dd></div>
+        </dl>
+      </article>
+
+      <article class="req" data-area="TUR">
+        <div class="req-h"><span class="req-id">REQ-TUR-02</span><span class="req-area">Turismo</span></div>
+        <h3>Capacidade de carga decidida antes da pressão</h3>
+        <p>Alojamento turístico e habitação permanente competem pelo mesmo edifício. A escolha entre os dois é legítima e é política; o que não é aceitável é fazê-la por omissão, freguesia a freguesia, e só reparar quando já não há quem lá viva.</p>
+        <dl class="req-spec">
+          <div><dt>Métrica</dt><dd>Peso do alojamento turístico no parque habitacional, por freguesia</dd></div>
+          <div><dt>Base</dt><dd>Concentração muito elevada nos centros históricos</dd></div>
+          <div class="ok"><dt>Alvo</dt><dd>Limiar definido por freguesia, com regra automática, até 2028</dd></div>
+          <div class="fail"><dt>Falha se</dt><dd>Uma freguesia ultrapassar o limiar sem que a regra seja acionada</dd></div>
+        </dl>
+      </article>
+
+      <article class="req" data-area="TUR">
+        <div class="req-h"><span class="req-id">REQ-TUR-03</span><span class="req-area">Turismo</span></div>
+        <h3>Sazonalidade é um custo, não um destino</h3>
+        <p>Um setor que contrata em julho e dispensa em outubro produz precariedade estrutural e infraestrutura parada metade do ano. A sazonalidade mede-se por região e trata-se como um problema de engenharia da procura, não como uma fatalidade do clima.</p>
+        <dl class="req-spec">
+          <div><dt>Métrica</dt><dd>Rácio entre o mês de maior e o de menor ocupação, por região</dd></div>
+          <div><dt>Base</dt><dd>Assimetria elevada fora das áreas metropolitanas</dd></div>
+          <div class="ok"><dt>Alvo</dt><dd>Reduzir o rácio em 25% até 2033</dd></div>
+          <div class="fail"><dt>Falha se</dt><dd>A precariedade contratual no setor não descer</dd></div>
+        </dl>
+      </article>
+
       <!-- DEMOGRAFIA -->
       <article class="req" data-area="DEM">
         <div class="req-h"><span class="req-id">REQ-DEM-01</span><span class="req-area">Demografia</span></div>
@@ -1033,6 +1195,30 @@ footer .disclaimer b{color:#fff;font-weight:600}
           <div><dt>Base</dt><dd>Continua a acontecer</dd></div>
           <div class="ok"><dt>Alvo</dt><dd>Zero a partir de 2028</dd></div>
           <div class="fail"><dt>Falha se</dt><dd>For concedida exceção sem parecer técnico público</dd></div>
+        </dl>
+      </article>
+
+      <article class="req" data-area="TER">
+        <div class="req-h"><span class="req-id">REQ-TER-05</span><span class="req-area">Território</span></div>
+        <h3>Água medida onde é consumida</h3>
+        <p>A agricultura é o maior consumidor de água do país e a parte menos medida do balanço. Contador obrigatório nas captações acima de um limiar, telemetria nos perímetros de rega públicos e licenças reconciliadas com o que a bacia tem — sem isto, o <span class="num">REQ-TER-03</span> fica só no papel.</p>
+        <dl class="req-spec">
+          <div><dt>Métrica</dt><dd>% do volume captado com medição efetiva e valor acrescentado por m³ consumido</dd></div>
+          <div><dt>Base</dt><dd>Medição parcial, em boa parte estimada</dd></div>
+          <div class="ok"><dt>Alvo</dt><dd>90% do volume medido até 2031</dd></div>
+          <div class="fail"><dt>Falha se</dt><dd>For autorizada nova área de regadio em bacia com balanço deficitário</dd></div>
+        </dl>
+      </article>
+
+      <article class="req" data-area="TER">
+        <div class="req-h"><span class="req-id">REQ-TER-06</span><span class="req-area">Território</span></div>
+        <h3>O solo é infraestrutura</h3>
+        <p>Perde-se solo arável por erosão, por impermeabilização e por perda de matéria orgânica — e, ao contrário de uma ponte, não se reconstrói dentro de um mandato nem de uma geração. Monitorização por amostragem regular e apoio público condicionado à prática que o conserva.</p>
+        <dl class="req-spec">
+          <div><dt>Métrica</dt><dd>Matéria orgânica do solo e área agrícola perdida para outros usos</dd></div>
+          <div><dt>Base</dt><dd>Medição a realizar em 2028</dd></div>
+          <div class="ok"><dt>Alvo</dt><dd>Perda travada até 2035, com matéria orgânica estável ou crescente</dd></div>
+          <div class="fail"><dt>Falha se</dt><dd>Solo de elevado valor agrícola for impermeabilizado sem compensação</dd></div>
         </dl>
       </article>
 
@@ -1307,7 +1493,7 @@ footer .disclaimer b{color:#fff;font-weight:600}
           <p style="font-size:.98rem;color:var(--graphite);margin-bottom:1rem">Esta é a versão 1.0 de uma especificação em discussão pública. Antes de existir partido é preciso: consolidar o quadro financeiro, obter as assinaturas exigidas por lei para constituição, submeter estatutos e denominação ao Tribunal Constitucional e reunir uma direção com nomes públicos.</p>
           <dl class="req-spec" style="border-top:1px solid var(--rule)">
             <div><dt>Versão</dt><dd>1.0 · rascunho público</dd></div>
-            <div><dt>Requisitos</dt><dd>44 em 11 áreas</dd></div>
+            <div><dt>Requisitos</dt><dd>62 em 14 áreas</dd></div>
             <div><dt>Em falta</dt><dd>Quadro financeiro plurianual</dd></div>
             <div><dt>Em falta</dt><dd>Fontes por indicador</dd></div>
             <div class="fail"><dt>Bloqueio</dt><dd>Sigla por confirmar junto do TC</dd></div>
@@ -1329,7 +1515,7 @@ footer .disclaimer b{color:#fff;font-weight:600}
         <h5>Documento</h5>
         <a href="#principios">Princípios</a>
         <a href="#metodo">Método de decisão</a>
-        <a href="#programa">Programa · 44 requisitos</a>
+        <a href="#programa">Programa · 62 requisitos</a>
         <a href="#objecoes">Objeções</a>
       </div>
       <div>
